@@ -37,3 +37,9 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 **YouTube title:** She can hear me thinking 🔔 HUSHBLADE Ep 2
 
 **Caption:** Don't think about the sword. Don't think about the sword. Oops. 🎂🗡️ My giant sword is only HALF, and somebody else has the rest. A: a friend. B: the one I hurt. Tell me before she hears you 🔔 #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 29 December 2026
+- YouTube: https://www.youtube.com/watch?v=0x_BG_U3Trc
+- Instagram: https://www.instagram.com/reel/DhiNXCNhLre/
+- Facebook: https://www.facebook.com/reel/1466045845512401/
+- TikTok: published on hushblade1 (the service gives no link)
