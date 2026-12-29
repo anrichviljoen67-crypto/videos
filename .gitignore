@@ -1,3 +1,4 @@
 node_modules/
 __pycache__/
 hushblade/ep1/audio/mix.wav
+hushblade/ep1/out/*-post.mp4
