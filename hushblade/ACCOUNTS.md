@@ -1,0 +1,34 @@
+# Account names and bios
+
+Same name and handle everywhere. If `hushblade` is taken on any one of them, use `hushbladeshow` on all four.
+
+| | Name | Handle |
+|---|---|---|
+| YouTube | HUSHBLADE | @hushblade |
+| Instagram | HUSHBLADE | @hushblade |
+| TikTok | HUSHBLADE | @hushblade |
+| Facebook page | HUSHBLADE | @hushblade |
+
+**YouTube description**
+> In this city, swords are made of your worst secret. The darker the secret, the stronger the sword. Mine is taller than the castle, and I can't remember what I did.
+>
+> HUSHBLADE is an animated sword fight series told in one-minute episodes. Start with Episode 1, then vote in the comments: your theories matter.
+>
+> Made with AI tools, including the narration.
+
+**Instagram bio** (max 150)
+> Swords made of secrets 🗡️
+> Mine is taller than the castle.
+> I can't remember what I did.
+> Animated series · Start at Ep 1 👑
+
+**TikTok bio** (max 80)
+> My sword is made of my worst secret. I can't remember it 🗡️👑 Start at Ep 1
+
+**Facebook intro** (max 101)
+> Animated series. Swords are made of secrets, and mine is taller than the castle. Start at Ep 1 🗡️
+
+## Episode 1 post
+**YouTube title:** My sword is made of my worst secret 🗡️ HUSHBLADE Ep 1
+
+**Caption:** In this city your sword is as strong as your worst secret. Mine is taller than the castle, and I can't remember what I did. A: she stole the crown. B: she IS the queen. Tell me before the Confessor does 👑 #animation #swordfight #animatedseries #storytime #hushblade
