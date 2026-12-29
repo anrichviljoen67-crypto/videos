@@ -43,3 +43,8 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 - Instagram: https://www.instagram.com/reel/DhiNXCNhLre/
 - Facebook: https://www.facebook.com/reel/1466045845512401/
 - TikTok: published on hushblade1 (the service gives no link)
+
+## Episode 3 post
+**YouTube title:** Nobody can beat the boy with no sword 🥪 HUSHBLADE Ep 3
+
+**Caption:** Twenty knights ran away from a kid with a sandwich. 🥪🗡️ You voted "a friend", and you were right. But Pip won't tell me her name. What is he hiding? A: he's protecting me. B: he sold her out. Tell me before his sword gets any bigger 👑 #animation #swordfight #animatedseries #storytime #hushblade

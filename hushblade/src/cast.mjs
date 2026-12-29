@@ -131,6 +131,7 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
     if(p.armor&&st.medal){const v=dot(norm(Dv(spd([0,0,1]))),toCam);if(v>.1){const m=sp([-.08,.2,.17]);L(sp([-.11,.3,.155]),m,'#1a1524',.03);L(sp([-.05,.3,.155]),m,'#1a1524',.03);const S=[];for(let i=0;i<16;i++){const a=i*PI/8,q=i%2?.036:.055;S.push(M(add(m,spd([sin(a)*q,cos(a)*q-.03,0]))))}r.poly(S,'#fbf8ff','#17131f',lwpx*.8)}}
     if(p.armor&&!st.medal&&!st.belly&&!st.child){L(sp([0,.36,.14]),sp([0,.1,.13]),st.inn,.01)}
     if(p.armor&&st.belly){for(let i=0;i<3;i++){const q=r.p(M(sp([0,.24-i*.08,.27-.02*Math.abs(i-1)])));if(q){c.fillStyle=st.inn;c.beginPath();c.arc(q[0],q[1],.014*s,0,7);c.fill()}}}
+    if(eyes.pip&&p.armor){c.save();r.path(p.poly);c.clip();for(let i=0;i<4;i++){const A=r.p(M(sp([-.2,.05+i*.08,.1]))),B=r.p(M(sp([.2,.05+i*.08,.1])));if(A&&B){c.strokeStyle='#4b4166';c.lineWidth=.03*s;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()}}c.restore()}
     if(p.head)head()}}
   function head(){const sph=(y,p,R=1)=>HP([sin(y)*cos(p)*HR*R,sin(p)*HR*R,cos(y)*cos(p)*HR*R]),vis=(y,p)=>dot(norm(Dv(hd([sin(y)*cos(p),sin(p),cos(y)*cos(p)]))),toCam)
     if(girl){const e=eyes,op=e.open??1
@@ -146,6 +147,9 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
     if(sty==='baker'||sty==='kid'){for(const x of[-1,1]){const cy=x*.36,cp=.02;if(vis(cy,cp)<.1)continue;const q=r.p(sph(cy,cp));c.fillStyle='#17131f';c.beginPath();if(eyes.happy){c.arc(q[0],q[1],.03*s,PI,0);c.strokeStyle='#17131f';c.lineWidth=.013*s;c.stroke()}else{c.ellipse(q[0],q[1],.019*s,.028*s*(eyes.open??1),0,0,7);c.fill()}
           if(sty==='baker'){const Q=[[.02,-.18],[.42,-.12],[.75,-.05],[.45,-.38],[.02,-.32]].map(([a,b])=>r.p(sph(a*x,b,1.07)));r.path(Q);c.fillStyle='#2c2540';c.fill()}
           if(eyes.tear){const y2=q[1]+(.05+(t*1.3%1)*.13)*s;c.fillStyle='#fff';c.beginPath();c.arc(q[0],y2,.018*s,0,7);c.fill();c.strokeStyle='#17131f';c.lineWidth=2;c.stroke()}}
+      if(eyes.pip){const y=r.p(sph(0,-.42));if(vis(0,-.35)>.1){c.strokeStyle='#17131f';c.lineWidth=.014*s;const m=eyes.mouth??1,cw=eyes.chew?sin(t*18):0;c.beginPath();if(eyes.chew){c.ellipse(y[0],y[1]-.01*s,.035*s,(.012+.014*(cw+1))*s,0,0,7);c.fillStyle='#17131f';c.fill()}else if(m>1.2){c.ellipse(y[0],y[1]-.01*s,.04*s,.045*s*(m-1),0,0,7);c.fillStyle='#17131f';c.fill()}else{const b=m*.032*s;c.moveTo(y[0]-.045*s,y[1]-.01*s-b*.5);c.quadraticCurveTo(y[0],y[1]-.01*s+b*1.2,y[0]+.045*s,y[1]-.01*s-b*.5);c.stroke()}}
+          for(const x of[-1,1])for(let i=0;i<3;i++){const a=x*(.62+(i-1)*.13),b=-.2-(i===1?.09:0);if(vis(a,b)<.2)continue;const q=r.p(sph(a,b));c.fillStyle='#8e82ac';c.beginPath();c.arc(q[0],q[1],.009*s,0,7);c.fill()}
+          if(eyes.brow)for(const x of[-1,1]){if(vis(x*.36,.3)<.1)continue;const A=r.p(sph(x*.22,.3+eyes.brow*.1)),B=r.p(sph(x*.5,.3-eyes.brow*.1));c.strokeStyle='#17131f';c.lineWidth=.014*s;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()}return}
       if(sty==='kid'&&vis(0,-.35)>.1){const q=r.p(sph(0,-.42));c.strokeStyle='#17131f';c.lineWidth=.014*s;c.beginPath();c.arc(q[0],q[1]+.03*s,.04*s,PI*1.1,PI*1.9);c.stroke()}return}
     if(st.shade)return
     // helmet visor

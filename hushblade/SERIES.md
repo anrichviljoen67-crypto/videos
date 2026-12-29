@@ -84,3 +84,36 @@ Answer to the episode 1 vote (keep private): both. She is the queen, and she sto
 - Tell me, before she hears you.
 
 Build: `python voice.py 2`, `python sound.py 2`, `EP=2 node src/render.mjs from to out.mp4`.
+
+## Episode 3 script
+**The boy with no sword** (64 seconds, 64 shots). Episode 2 vote: A, a friend (won, and confirmed on screen). New rules: somebody with no secrets is silent to the Confessor, and so is anyone holding their hand. Pip, 9, stripes and freckles, tells everyone everything, until Hush asks for her friend's name. Vote: A, he is protecting me. B, he sold her out.
+
+- Twenty knights just ran away from a kid with no sword.
+- He is nine. He is eating a sandwich.
+- So obviously, I follow him.
+- In this city, your sword is made of your worst secret.
+- Say it out loud, and the sword turns to dust.
+- But Pip has no secrets. He tells everybody everything.
+- Pip: I licked your helmet. I cried at a duck.
+- You can't fight that. There's nothing left to say.
+- And he knows everybody else's secrets too.
+- Pip: You're scared of pigeons.
+- Poof.
+- Then the bells stop. She found me.
+- The Confessor listens to him, and hears nothing.
+- So I hold his hand. And now she can't hear me either.
+- She walks right past us.
+- Then he looks at my half a sword.
+- Pip: You came here before. With your friend.
+- A friend. You were right.
+- Two girls. One terrible secret. One sword, snapped in half.
+- Pip: She's under the castle. She went there so you could forget.
+- I ask him what her name is.
+- And for the first time in his life, he says nothing.
+- Then a sword grows in his hand.
+- The boy with no secrets just got one.
+- And now, she can hear us.
+- So what is Pip hiding? A, he's protecting me. B, he sold her out.
+- Tell me, before his sword gets any bigger.
+
+Build: `python voice.py 3`, `python sound.py 3`, `EP=3 node src/render.mjs from to out.mp4`. Shared places and props live in `src/kit.mjs`.

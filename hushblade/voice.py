@@ -54,7 +54,9 @@ asr = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=d+"/encoder.int8.onn
 out, t, info = [np.zeros(int(.05*SR))], .05, []
 for L in LINES:
     id, text, gap = L[:3]; voice = L[3] if len(L) > 3 else "af_heart"; speed = L[4] if len(L) > 4 else 1.12
-    a, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
+    vn, _, up = voice.partition("+"); up = float(up or 1)      # "af_sky+1.17" = that voice, pitched up
+    a, sr = k.create(text, voice=vn, speed=speed/up, lang="en-us")
+    if up != 1: a = resample_poly(a, 100, round(100*up))
     a = trim(a, sr); a = a/np.sqrt(np.mean(a**2))*.1
     s = asr.create_stream(); s.accept_waveform(sr, np.concatenate([a, np.zeros(sr//4)]).astype(np.float32)); asr.decode_stream(s)
     heard = []
