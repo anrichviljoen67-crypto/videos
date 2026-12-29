@@ -50,3 +50,37 @@ Answer to the episode 1 vote (keep private): both. She is the queen, and she sto
 28. (60.8s) And my sword grows.
 29. (62.5s) So what am I hiding? A, I stole this crown. B, I am the queen.
 30. (66.3s) Tell me, before she does.
+
+## Episode 2 script
+**She can hear me thinking** (64 seconds, 80 shots). New rule: a secret shared by two people splits the sword, half each. New weakness: the Confessor cannot hear thoughts over bells.
+
+- The thing chasing me can hear my thoughts.
+- So I hide in a bakery, and think about cake.
+- Cake. Cake. Cake.
+- Don't think about the sword.
+- Oops.
+- In this city, your sword is made of your worst secret.
+- Mine is taller than the castle, and I can't remember why.
+- And the Confessor wants it.
+- I run across the rooftops. She just steps over them.
+- I swing left. She already heard left.
+- I swing right. She heard that too.
+- Then she catches my sword, with two fingers.
+- And she looks confused.
+- Confessor: This is only half.
+- When two people share a secret, their sword splits in two.
+- These two broke the queen's window. Half a sword each.
+- So my giant sword is only half. Somebody else has the rest.
+- Somebody who knows what I did.
+- Confessor: Then I only need one of you.
+- But why do the bells always stop when she comes?
+- Because she can't hear over them.
+- She hears my plan. Too late.
+- She covers her ears, and I finally land a hit.
+- Then my sword starts to move on its own.
+- Deep under the castle, the other half lights up.
+- Unknown voice: Don't come. You'll remember.
+- So who has my other half? A, a friend. B, the one I hurt.
+- Tell me, before she hears you.
+
+Build: `python voice.py 2`, `python sound.py 2`, `EP=2 node src/render.mjs from to out.mp4`.

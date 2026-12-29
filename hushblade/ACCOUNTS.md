@@ -32,3 +32,8 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 **YouTube title:** My sword is made of my worst secret 🗡️ HUSHBLADE Ep 1
 
 **Caption:** In this city your sword is as strong as your worst secret. Mine is taller than the castle, and I can't remember what I did. A: she stole the crown. B: she IS the queen. Tell me before the Confessor does 👑 #animation #swordfight #animatedseries #storytime #hushblade
+
+## Episode 2 post
+**YouTube title:** She can hear me thinking 🔔 HUSHBLADE Ep 2
+
+**Caption:** Don't think about the sword. Don't think about the sword. Oops. 🎂🗡️ My giant sword is only HALF, and somebody else has the rest. A: a friend. B: the one I hurt. Tell me before she hears you 🔔 #animation #swordfight #animatedseries #storytime #hushblade

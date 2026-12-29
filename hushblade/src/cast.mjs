@@ -32,6 +32,7 @@ const STY={
  captain:{k:1.42,fill:'#e4dcf3',fill2:'#8e82ac',rim:'#0d0a14',inn:'#2c2540',glow:0,plume:6,horns:1,medal:1,cape:1},
  baker:{k:1.02,fill:'#e4dcf3',fill2:'#a699c2',rim:'#0d0a14',inn:'#2c2540',glow:0,belly:1},
  giant:{k:9.5,fill:'#6b3350',fill2:'#3a1a2e',rim:'#14060f',inn:'#2a1020',glow:0,horns:1},
+ shade:{k:1,fill:'#1d0813',fill2:'#48142c',rim:'#ff9db6',inn:'#1d0813',glow:0,child:1,shade:1},
  kid:{k:.72,fill:'#e4dcf3',fill2:'#a699c2',rim:'#0d0a14',inn:'#2c2540',glow:0,child:1},
 }
 // a hair ribbon in world space
@@ -42,10 +43,17 @@ function strand(r,p,{dir,wind,n=9,l=.8,w=.05,t,seed,curl=1}){const pts=[p];let d
 function smooth(c,P){c.beginPath();const n=P.length;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;i?c.quadraticCurveTo(a[0],a[1],mx,my):c.moveTo(mx,my)}c.quadraticCurveTo(P[0][0],P[0][1],(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2);c.closePath()}
 
 /* SWORD. L = blade length. The rose core is the secret. */
-export function blade(r,o,dir,L,{w=.1+L*.05,dark=1,core=1,crack=0,t=0,guard=1,gone=0,k=1}={}){
+export function blade(r,o,dir,L,{w=.1+L*.05,dark=1,core=1,crack=0,t=0,guard=1,gone=0,k=1,half=0,ghost=0}={}){
   const D=norm(dir);let S=cross(D,sub(r.pos,add(o,mul(D,L*.3))));S=norm(S);const q=(a,b)=>add(o,add(mul(D,a),mul(S,b))),c=r.c;const z=Math.max(.5,r.v(add(o,mul(D,Math.min(L*.3,1))))[2]),px=r.f/z
   const rim=dark?C.line:'#0d0a14',fill=dark?C.ink:'#e4dcf3',lw=clamp((.018+L*.0012)*px,2,10),h=w/2,L0=.13*k,Lx=L*(1-gone)
   r.line(q(-.2*k,0),q(L0,0),rim,.075*k);r.line(q(-.18*k,0),q(L0,0),dark?'#2b2438':'#4a405f',.045*k);
+  const G=()=>{if(guard){const g=(.17*k+h*.35)*guard;r.line(q(L0,-g),q(L0,g),rim,.11*k);r.line(q(L0,-g),q(L0,g),dark?C.ink:'#8e82ac',.07*k)}}
+  // a shared secret: only one side of the sword, with a glowing broken edge
+  if(half){const J=[...Array(15)].map((_,i)=>[L0+Lx*(.02+.9*i/14),(i%2?.2:-.14)*h*(.6+.8*rnd('jg'+i))]),out=sd=>sd>0?[[L0+Lx,h*.55],[L0+Lx*.86,h],[L0+Lx*.3,h*.86],[L0+Lx*.29,h*1.12],[L0,h*.9]]:[[L0+Lx*.97,h*.3],[L0+Lx*.8,-h],[L0+Lx*.17,-h*.78],[L0+Lx*.16,-h],[L0,-h*.8]],pu=.75+.25*sin(t*9),pt=sd=>J.concat(out(sd)).map(v=>q(...v))
+    if(ghost>0){r.poly(pt(-half),rgba(C.rose,.16*ghost),rgba(C.roseHi,.75*ghost*pu),Math.max(3,lw*.7))}
+    if(dark)for(const[m,al]of[[7,.07],[4,.13]])r.poly(pt(half),null,rgba(C.line,al),lw*m);r.poly(pt(half),fill,rim,lw)
+    for(const[m,al]of[[.34,.16],[.2,.4],[.1,1]])for(let i=0;i<14;i++)r.line(q(...J[i]),q(...J[i+1]),rgba(m<.15?mixc(C.rose,'#ffffff',clamp(core-1)*.5):C.rose,al*Math.min(1,core*.8)),h*m*1.5,m<.15?2:3)
+    G();return{tip:q(L0+L,0),mid:q(L0+L*.5,0)}}
   const P=[q(L0,-h*.8),q(L0+Lx*.16,-h),q(L0+Lx*.17,-h*.78),q(L0+Lx*.8,-h),q(L0+Lx,h*.55),q(L0+Lx*.86,h),q(L0+Lx*.3,h*.86),q(L0+Lx*.29,h*1.12),q(L0,h*.9)]
   if(dark)for(const[m,a]of[[7,.07],[4,.13]])r.poly(P,null,rgba(C.line,a),lw*m);r.poly(P,fill,rim,lw)
   r.poly([q(L0,-h*.8),q(L0+Lx*.16,-h),q(L0+Lx*.17,-h*.78),q(L0+Lx*.8,-h),q(L0+Lx*.8,-h*.45),q(L0,-h*.3)],dark?'#262033':'#b5a9cf')
@@ -94,6 +102,7 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
   if(st.plume){for(let i=0;i<st.plume;i++){const o=HP([0,.17-.02*i,-.02-.03*i]);const q=strand(r,o,{dir:Dv(hd([0,1,-.5])),wind,l:.55*k,w:.045*k,t,seed:'pl'+i,n:7,curl:.6});if(q)pt(q.poly,dz(o)+.03,{plume:1})}}
   if(st.horns)for(const x of[-1,1]){const b=HP([x*.13,.09,0]),m=HP([x*.27,.17,-.02]),e=HP([x*.27,.38,.03]);const pr=[[b,.055],[m,.045]].map(([p,q])=>[p,q*k]);pt(r.hull(pr),dz(b));pt(r.hull([[m,.045*k],[e,.006*k]]),dz(b))}
   cap(girl?[[hc,HR],[add(hc,hd([0,.03,-.03])),HR*1.03]]:sty==='kid'||sty==='baker'?[[hc,HR*1.05]]:[[hc,HR],[add(hc,hd([0,-.1,.05])),HR*.72]],{head:1,z:fz-.02})
+  if(st.shade){cap([[sp([0,.3,0]),.15],[sp([0,.05,.03]),.2],[[po.h[0],.24,po.h[2]+.02],.27]],{b:-.12});cap([[add(hc,hd([0,.02,-.02])),.215],[add(hc,hd([0,.2,-.16])),.09],[add(hc,hd([0,.24,-.3])),.02],[sp([0,.34,0]),.17]],{z:fz-.03});cap([[add(hc,hd([0,-.01,.13])),.125]],{z:fz-.2,hole:1})}
   if(sty==='baker'){cap([[add(hc,hd([0,.15,0])),.13],[add(hc,hd([0,.2,0])),.125]],{b:-.02});cap([[add(hc,hd([-.09,.32,0])),.12],[add(hc,hd([.09,.33,0])),.12],[add(hc,hd([0,.38,0])),.12]],{b:.0})}
   if(sty==='kid')for(let i=0;i<5;i++){const o=HP([(i-2)*.05,.22,0]);const q=strand(r,o,{dir:Dv(hd([(i-2)*.4,1,0])),wind:[0,0,0],l:.13*k,w:.05*k,t,seed:'kd'+i,n:4,curl:.2});if(q)pt(q.poly,dz(o)+.1)}
   parts.sort((a,b)=>b.z-a.z)
@@ -107,8 +116,9 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
   for(const G of order){if(G.length>1){c.strokeStyle=st.inn;c.lineWidth=lwpx*(girl?.9:1.4);for(const p of G){pp(p);c.stroke()}}for(const p of G){if(p.sword){sinfo=blade(r,hR,sD,sword.L,{t,k,...sword});continue}
     pp(p);const[a,b]=bb(p.poly);let f1=st.fill,f2=st.fill2;if(p.skin){f1='#6f6488';f2='#b9adcf'}if(p.plume||p.cape){f1=girl?C.ink:'#2c2540';f2='#4b4166'}if(s>45){const g=c.createLinearGradient(a,0,b,0);if(girl){g.addColorStop(0,f2);g.addColorStop(.3,f1);g.addColorStop(1,f1)}else{g.addColorStop(0,f1);g.addColorStop(.58,f1);g.addColorStop(.62,f2);g.addColorStop(1,f2)}c.fillStyle=g}else c.fillStyle=f1
     c.fill();if(s>60&&G.length<2){c.strokeStyle=p.hair?rgba(st.inn,.75):st.inn;c.lineWidth=lwpx*(girl?.42:.7);c.stroke()}
-    if(s<70)  { if(!p.head) continue }
+    if(s<70)  { if(!p.head&&!p.hole) continue }
     const L=(A,B,col,w)=>r.line(M(A),M(B),col,w*k)
+    if(p.hole){c.fillStyle='#0a0308';c.fill()}
     if(p.belt){const fr=(x,y)=>{const a=x*1.25;return M(add(po.h,rotY([sin(a)*.122,y,cos(a)*.122],po.twist*.6)))};const vis=dot(Dv(rotY([0,0,1],po.twist*.6)),toCam)
       const band=(y,h,col)=>{const A=[],B=[];for(let i=-6;i<=6;i++){const a=i/6*1.5+ (vis>0?0:PI);const q=yy=>r.p(M(add(sp([sin(a)*.112,yy,cos(a)*.112]),[0,0,0])));const u=q(y),v=q(y+h);if(!u||!v)return;A.push(u);B.unshift(v)}r.path(A.concat(B));c.fillStyle=col;c.fill()}
       band(.115,.035,'#b9adcf');band(.055,.045,'#2b2438');if(vis>.05){const q=r.p(M(sp([0,.08,.12])));if(q){c.strokeStyle=C.line;c.lineWidth=lwpx*.8;const e=.022*s;c.strokeRect(q[0]-e*1.2*vis,q[1]-e*.8,e*2.4*vis,e*1.6)}}
@@ -137,6 +147,7 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
           if(sty==='baker'){const Q=[[.02,-.18],[.42,-.12],[.75,-.05],[.45,-.38],[.02,-.32]].map(([a,b])=>r.p(sph(a*x,b,1.07)));r.path(Q);c.fillStyle='#2c2540';c.fill()}
           if(eyes.tear){const y2=q[1]+(.05+(t*1.3%1)*.13)*s;c.fillStyle='#fff';c.beginPath();c.arc(q[0],y2,.018*s,0,7);c.fill();c.strokeStyle='#17131f';c.lineWidth=2;c.stroke()}}
       if(sty==='kid'&&vis(0,-.35)>.1){const q=r.p(sph(0,-.42));c.strokeStyle='#17131f';c.lineWidth=.014*s;c.beginPath();c.arc(q[0],q[1]+.03*s,.04*s,PI*1.1,PI*1.9);c.stroke()}return}
+    if(st.shade)return
     // helmet visor
     if(facing>-.05){const Q=[[-.85,.16],[0,.2],[.85,.16],[.8,-.1],[.15,-.12],[.1,-.85],[-.1,-.85],[-.15,-.12],[-.8,-.1]].map(([y,p])=>r.p(sph(y,p,1.04)));if(Q.every(Boolean)){r.path(Q);c.fillStyle='#0d0a14';c.fill()}
       for(const x of[-1,1]){const q=r.p(sph(x*.36+(eyes.x||0)*.1,.03,1.05));if(q&&vis(x*.36,.03)>.1){c.fillStyle='#fff';const z=.017*s*(eyes.fear||1);c.beginPath();c.ellipse(q[0],q[1],z*(eyes.fear?.8:1.6),z*.8,0,0,7);c.fill()}}}}

@@ -1,4 +1,4 @@
-"""Narration. Writes ep1/audio/narration.wav and ep1/timing.json (start/end of every word)."""
+"""Narration. python voice.py [episode]  Writes epN/audio/narration.wav and epN/timing.json (start/end of every word)."""
 import json, os, re, sys, difflib
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -8,6 +8,7 @@ import sherpa_onnx
 ROOT = Path(__file__).parent
 M = Path(os.environ["HUSH_MODELS"])
 SR = 48000
+EP = sys.argv[1] if len(sys.argv) > 1 else "1"
 # id, text, gap after (s), voice, speed
 LINES = [
  ("nine",   "Nine knights want me dead, because my sword is too big.", .10),
@@ -41,6 +42,7 @@ LINES = [
  ("vote",   "So what am I hiding? A, I stole this crown. B, I am the queen.", .15),
  ("before", "Tell me, before she does.", .9),
 ]
+if EP != "1": LINES = [tuple(l) for l in json.load(open(ROOT/f"ep{EP}/script.json"))]
 def trim(a, sr, th=.012):
     i = np.where(np.abs(a) > th)[0]
     return a[max(0, i[0]-int(.02*sr)): i[-1]+int(.06*sr)]
@@ -67,11 +69,12 @@ for L in LINES:
     st[0] = 0.0
     n = len(words); known = [i for i in range(n) if st[i] is not None]
     st = list(np.interp(range(n+1), known+[n], [st[i] for i in known]+[dur]))
+    if len(L) > 5: st = L[5]+[dur]   # word starts set by hand
     flag = "" if [norm(w) for w in words] == [norm(h[0]) for h in heard] else "   <<<<< heard: "+s.result.text
     print(f"{t:6.2f} {dur:5.2f} {id:8s} {text}{flag}")
     info.append(dict(id=id, start=round(t,3), end=round(t+dur,3), voice=voice,
         words=[dict(w=w, s=round(t+st[i],3), e=round(t+st[i+1],3)) for i,w in enumerate(words)]))
     out += [resample_poly(a, SR, sr), np.zeros(int(gap*SR))]; t = sum(map(len,out))/SR
-y = np.concatenate(out); sf.write(ROOT/"ep1/audio/narration.wav", y*.9/np.abs(y).max(), SR, subtype="PCM_24")
-json.dump(dict(total=round(t,3), lines=info), open(ROOT/"ep1/timing.json","w"), indent=1)
+y = np.concatenate(out); sf.write(ROOT/f"ep{EP}/audio/narration.wav", y*.9/np.abs(y).max(), SR, subtype="PCM_24")
+json.dump(dict(total=round(t,3), lines=info), open(ROOT/f"ep{EP}/timing.json","w"), indent=1)
 print("total", t)
