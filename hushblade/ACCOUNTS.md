@@ -59,3 +59,9 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 **YouTube title:** The prisoner is wearing MY crown 👑 HUSHBLADE Ep 4
 
 **Caption:** I went under the castle to save my friend. She has my crown, the other half of my sword, and one question: why did I lock her in? 👑🗡️ A: let her say our secret. B: stop her. Choose fast, the bells just stopped 🔔 #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 30 December 2026
+- YouTube: https://www.youtube.com/watch?v=kBfNaubhHig
+- Instagram: https://www.instagram.com/reel/DhkhguUOfTe/
+- Facebook: https://www.facebook.com/reel/1759243115764453/
+- TikTok: published on hushblade1 (the service gives no link)
