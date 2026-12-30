@@ -48,3 +48,9 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 **YouTube title:** Nobody can beat the boy with no sword 🥪 HUSHBLADE Ep 3
 
 **Caption:** Twenty knights ran away from a kid with a sandwich. 🥪🗡️ You voted "a friend", and you were right. But Pip won't tell me her name. What is he hiding? A: he's protecting me. B: he sold her out. Tell me before his sword gets any bigger 👑 #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 30 December 2026
+- YouTube: https://www.youtube.com/watch?v=z5HDvHg1VlQ
+- Instagram: https://www.instagram.com/reel/Dhj84Juhy-M/
+- Facebook: https://facebook.com/1478494428687560_122094780711612989
+- TikTok: published on hushblade1 (the service gives no link)
