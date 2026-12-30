@@ -54,3 +54,8 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 - Instagram: https://www.instagram.com/reel/Dhj84Juhy-M/
 - Facebook: https://facebook.com/1478494428687560_122094780711612989
 - TikTok: published on hushblade1 (the service gives no link)
+
+## Episode 4 post
+**YouTube title:** The prisoner is wearing MY crown 👑 HUSHBLADE Ep 4
+
+**Caption:** I went under the castle to save my friend. She has my crown, the other half of my sword, and one question: why did I lock her in? 👑🗡️ A: let her say our secret. B: stop her. Choose fast, the bells just stopped 🔔 #animation #swordfight #animatedseries #storytime #hushblade

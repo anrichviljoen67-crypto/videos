@@ -117,3 +117,35 @@ Build: `python voice.py 2`, `python sound.py 2`, `EP=2 node src/render.mjs from 
 - Tell me, before his sword gets any bigger.
 
 Build: `python voice.py 3`, `python sound.py 3`, `EP=3 node src/render.mjs from to out.mp4`. Shared places and props live in `src/kit.mjs`.
+
+## Episode 4 script
+**Two halves** (63 seconds, 69 shots). The user gave no episode 3 vote result, so the story makes both true: Pip sold her out by accident, and hid it to protect Hush. New: the friend (`sty:'twin'`, the same drawing with light and dark swapped), first seen in full. She says Hush locked her in. When the two halves touch, Hush remembers one second: two crowns, one throne, her own hand turning the key. The friend's cut-off words "we were both q..." point at the full secret. Do not spell it out before the finale.
+
+- The prisoner under the castle is wearing my crown.
+- And she is swinging my own sword at me.
+- Okay. Let me back up.
+- Pip has a secret now, so the Confessor can hear him.
+- And she is coming fast.
+- Pip swings his giant sword, and cuts the castle wide open.
+- So we jump.
+- Kitchen. Throne room. Bathroom. Sorry. Dungeon.
+- What were you hiding, I ask.
+- Pip: I told the captain where she was. I tell everybody everything.
+- So he sold her out, by accident. And he hid it, to protect me.
+- So A and B were both right.
+- And his sword turns to dust.
+- Then something moves in the dark.
+- A crown. Chains. And the other half of my sword.
+- I'm here to save you, I say.
+- The friend: Then why did you lock me in?
+- She swings. I block. Half a sword against half a sword.
+- She knows every move, because we learned them together.
+- Then the two halves touch.
+- And I remember one second. Two crowns. One throne. And my hand, turning the key.
+- It was me.
+- The friend: Let me say our secret. Then we are both free.
+- But then our sword turns to dust. And the Confessor is almost here.
+- So what do I do? A, let her say it. B, stop her.
+- Choose fast. The bells just stopped.
+
+Build: `python voice.py 4`, `python sound.py 4`, `EP=4 node src/render.mjs from to out.mp4`.

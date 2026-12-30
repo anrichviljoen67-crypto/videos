@@ -12,23 +12,23 @@ export const TOTAL=TIM.total
 const en=id=>TIM.lines.find(l=>l.id===id).end
 const CF=(r,o)=>confessor(r,{yaw:PI,legs:1.5,hands:[[.8,.5,.4],[-.8,.5,.4]],...o})
 // ---- Pip and his things
-const PIP=1.12
-const pip=(r,po,o={})=>figure(r,po,{sty:'kid',scale:PIP,yaw:PI,...o,eyes:{pip:1,...o.eyes}})
+export const PIP=1.12
+export const pip=(r,po,o={})=>figure(r,po,{sty:'kid',scale:PIP,yaw:PI,...o,eyes:{pip:1,...o.eyes}})
 const hand=(po,o={},s='R')=>hilt({...po,R:po[s]},{yaw:PI,sty:'kid',scale:PIP,...o})[0]
 const EAT=t=>({...K.STAND,R:[.1,1.02+sin(t*9)*.03,.34],L:[-.12,.98+sin(t*9)*.03,.34],hp:.05+sin(t*9)*.04,lean:0})
-function sandwich(r,p,k=1,{bite=0,rot=0}={}){const q=r.p(p);if(!q)return;const c=r.c,s=q[3]*k;c.save();c.translate(q[0],q[1]);c.rotate(rot);c.lineJoin='round';const lw=Math.max(2,.014*s);
+export function sandwich(r,p,k=1,{bite=0,rot=0}={}){const q=r.p(p);if(!q)return;const c=r.c,s=q[3]*k;c.save();c.translate(q[0],q[1]);c.rotate(rot);c.lineJoin='round';const lw=Math.max(2,.014*s);
   if(bite){c.beginPath();c.rect(-s,-s,2*s,2*s);c.moveTo(.3*s,-.3*s);c.lineTo(.155*s,-.15*s);for(const[a,b]of[[-.09,.052],[-.01,.056],[.07,.05]])c.arc(.15*s,a*s,b*s*bite,-PI/2,PI/2,true);c.lineTo(.3*s,.3*s);c.closePath();c.clip('evenodd')}
   const slab=(y,h,col,wv=0)=>{c.beginPath();c.moveTo(-.2*s,y*s);c.lineTo(.2*s,y*s);for(let i=0;i<=8;i++){const x=.2-.4*i/8;c.lineTo(x*s,(y+h+(wv?(i%2?wv:0):0))*s)}c.closePath();c.fillStyle=col;c.fill();c.lineWidth=lw;c.strokeStyle='#17131f';c.stroke()}
   slab(.05,.06,'#e4dcf3');slab(.02,.03,'#8e82ac',.02);slab(-.005,.03,'#fff');slab(-.03,.03,'#6f6488',.02);c.beginPath();c.moveTo(-.2*s,-.03*s);c.quadraticCurveTo(-.2*s,-.14*s,0,-.14*s);c.quadraticCurveTo(.2*s,-.14*s,.2*s,-.03*s);c.closePath();c.fillStyle='#e4dcf3';c.fill();c.stroke()
   c.restore()}
-const pipEats=(r,t,o={})=>{const po={...EAT(t),...(o.po||{})};pip(r,po,{t,...o,eyes:{chew:1,...o.eyes}});const h=mix(hand(po,o),hand(po,o,'L'),.5);sandwich(r,add(h,mul(norm(sub(r.pos,h)),.12)),.8*(o.sk||1))}
-function duck(r,p,k,t,flip=1){const q=r.p(p);if(!q)return;const c=r.c,s=q[3]*k;c.save();c.translate(q[0],q[1]+Math.abs(sin(t*6))*-.02*s);c.scale(flip,1);c.lineWidth=Math.max(2,.02*s);c.strokeStyle='#17131f';const el=(x,y,a,b,f,rot=0)=>{c.beginPath();c.ellipse(x*s,y*s,a*s,b*s,rot,0,7);c.fillStyle=f;c.fill();c.stroke()}
+export const pipEats=(r,t,o={})=>{const po={...EAT(t),...(o.po||{})};pip(r,po,{t,...o,eyes:{chew:1,...o.eyes}});const h=mix(hand(po,o),hand(po,o,'L'),.5);sandwich(r,add(h,mul(norm(sub(r.pos,h)),.12)),.8*(o.sk||1))}
+export function duck(r,p,k,t,flip=1){const q=r.p(p);if(!q)return;const c=r.c,s=q[3]*k;c.save();c.translate(q[0],q[1]+Math.abs(sin(t*6))*-.02*s);c.scale(flip,1);c.lineWidth=Math.max(2,.02*s);c.strokeStyle='#17131f';const el=(x,y,a,b,f,rot=0)=>{c.beginPath();c.ellipse(x*s,y*s,a*s,b*s,rot,0,7);c.fillStyle=f;c.fill();c.stroke()}
   for(const x of[-.05,.08]){c.beginPath();c.moveTo(x*s,-.1*s);c.lineTo(x*s,0);c.lineTo((x+.07)*s,0);c.stroke()}c.beginPath();c.moveTo(-.2*s,-.25*s);c.lineTo(-.38*s,-.36*s);c.lineTo(-.25*s,-.16*s);c.closePath();c.fillStyle='#fff';c.fill();c.stroke();el(0,-.2,.24,.15,'#fff');el(-.04,-.21,.12,.07,'#cbc1df',.2);el(.17,-.42,.1,.1,'#fff');c.fillStyle='#fff';c.fillRect(.11*s,-.38*s,.1*s,.12*s);c.beginPath();c.moveTo(.26*s,-.45*s);c.lineTo(.38*s,(-.41+.015*sin(t*14))*s);c.lineTo(.26*s,-.38*s);c.closePath();c.fillStyle='#8e82ac';c.fill();c.stroke();c.fillStyle='#17131f';c.beginPath();c.arc(.2*s,-.45*s,.02*s,0,7);c.fill();c.restore()}
 function pigeon(r,p,k,t,fly=0){const q=r.p(p);if(!q)return;const c=r.c,s=q[3]*k;c.save();c.translate(q[0],q[1]);c.lineWidth=Math.max(2,.018*s);c.strokeStyle='#17131f';const el=(x,y,a,b,f,rot=0)=>{c.beginPath();c.ellipse(x*s,y*s,a*s,b*s,rot,0,7);c.fillStyle=f;c.fill();c.stroke()};c.beginPath();c.moveTo(-.18*s,-.14*s);c.lineTo(-.42*s,-.06*s);c.lineTo(-.2*s,-.05*s);c.closePath();c.fillStyle='#5b5077';c.fill();c.stroke();el(0,-.15,.22,.13,'#8e82ac',-.2);const hx=fly?0:.03*sin(t*13);el(.2+hx,-.32,.09,.09,'#5b5077');c.beginPath();c.moveTo((.28+hx)*s,-.33*s);c.lineTo((.36+hx)*s,-.3*s);c.lineTo((.28+hx)*s,-.28*s);c.fillStyle='#fbf8ff';c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc((.22+hx)*s,-.34*s,.028*s,0,7);c.fill();c.fillStyle='#17131f';c.beginPath();c.arc((.22+hx)*s,-.34*s,.012*s,0,7);c.fill()
   if(fly){const a=sin(t*26);c.beginPath();c.moveTo(-.1*s,-.2*s);c.lineTo(-.2*s,(-.2-.34*a)*s);c.lineTo(.12*s,-.2*s);c.closePath();c.fillStyle='#cbc1df';c.fill();c.stroke()}else el(-.04,-.15,.13,.07,'#6f6488',.1);c.restore()}
 const DROP=pose({R:[.45,.9,.2],L:[-.45,.9,.2],lean:-.15})
 const swordsDown=(r,seed,n,x0,x1,z0,z1)=>{for(let i=0;i<n;i++){const x=rr(seed+'x'+i,x0,x1),z=rr(seed+'z'+i,z0,z1),a=rr(seed+'a'+i,0,6.28);r.at([x,0,z],()=>blade(r,[x,.05,z],[cos(a),0,sin(a)],rr(seed+'l'+i,.6,1.2),{w:.2,dark:0,core:.9}))}}
-const hold=(o={})=>pose({R:[.24,1.02,.34],L:[-.3,.8,.1],sw:[.05,1,.05],...o})
+export const hold=(o={})=>pose({R:[.24,1.02,.34],L:[-.3,.8,.1],sw:[.05,1,.05],...o})
 // two girls from the past: Hush and somebody we never see
 const friend=(r,po,o={})=>figure(r,po,{sty:'shade',scale:1.02,...o})
 // ================================================================ hook

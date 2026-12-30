@@ -28,6 +28,7 @@ const ring=(ctr,ax,rad,n=10)=>{const u=norm(ax),a=norm(Math.abs(u[1])<.9?cross(u
 function ik(S,T,a,b,pole){let d=sub(T,S),l=len(d);const m=(a+b)*.998;if(l>m){T=add(S,mul(norm(d),m));d=sub(T,S);l=m}const u=norm(d),x=clamp((a*a-b*b+l*l)/(2*l),-a,a),h=Math.sqrt(Math.max(0,a*a-x*x));let n=sub(pole,mul(u,dot(pole,u)));n=norm(n);return[add(add(S,mul(u,x)),mul(n,h)),T]}
 const STY={
  girl:{k:1,fill:C.ink,fill2:'#1a1524',rim:C.line,inn:'#5d5278',glow:1},
+ twin:{k:1,fill:C.ink,fill2:'#4a405f',rim:C.line,inn:'#5d5278',glow:0},
  knight:{k:1.18,fill:'#cbc1df',fill2:'#8277a0',rim:'#0d0a14',inn:'#2c2540',glow:0,plume:3},
  captain:{k:1.42,fill:'#e4dcf3',fill2:'#8e82ac',rim:'#0d0a14',inn:'#2c2540',glow:0,plume:6,horns:1,medal:1,cape:1},
  baker:{k:1.02,fill:'#e4dcf3',fill2:'#a699c2',rim:'#0d0a14',inn:'#2c2540',glow:0,belly:1},
@@ -64,12 +65,16 @@ export function blade(r,o,dir,L,{w=.1+L*.05,dark=1,core=1,crack=0,t=0,guard=1,go
 /* glowing arc left by a swinging blade: f(t)->[hilt,dir] */
 export function trail(r,f,t,L,{d=.13,n=9,col='#efe6ff',a=.55,from=.35}={}){for(let i=0;i<n;i++){const A=f(t-d*i/n),B=f(t-d*(i+1)/n),p=(X,k)=>add(X[0],mul(norm(X[1]),L*k));r.poly([p(A,from+.4*i/n),p(A,1.03),p(B,1.03),p(B,from+.4*(i+1)/n)],rgba(col,a*(1-i/n)**1.4))}}
 
+// Hush's opposite: the same drawing with light and dark swapped, colour kept
+const FL=new Map(),inv=v=>{if(typeof v!=='string')return v;if(FL.has(v))return FL.get(v);let a=1,p;if(v[0]==='#'){const h=v.length===4?[...v.slice(1)].map(x=>x+x).join(''):v.slice(1);p=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}else{const m=v.match(/[\d.]+/g).map(Number);p=m.slice(0,3);a=m[3]??1}const d=255-Math.max(...p)-Math.min(...p),o=`rgba(${p.map(x=>clamp(Math.round(x+d),0,255)).join(',')},${a})`;FL.set(v,o);return o}
+function flip(c){const find=k=>{let o=Object.getPrototypeOf(c);while(o){const d=Object.getOwnPropertyDescriptor(o,k);if(d)return d;o=Object.getPrototypeOf(o)}},D={fillStyle:find('fillStyle'),strokeStyle:find('strokeStyle')},lg=c.createLinearGradient
+  const on=()=>{for(const k in D)Object.defineProperty(c,k,{configurable:true,get(){return D[k].get.call(c)},set(v){D[k].set.call(c,inv(v))}});c.createLinearGradient=(...a)=>{const g=lg.apply(c,a),f=g.addColorStop.bind(g);g.addColorStop=(o,v)=>f(o,inv(v));return g}},off=()=>{for(const k in D)delete c[k];delete c.createLinearGradient};on();return{on,off}}
 export const hilt=(po,{pos=[0,0,0],yaw=0,sty='girl',scale=1}={})=>{const k=STY[sty].k*scale;return[add(rotY(mul(po.R,k),yaw),pos),rotY(po.sw,yaw)]}
 /* opts: pos, yaw, sty, t, wind, sword:{L,...}, eyes:{open,ang,x,y}, look */
 export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword=null,eyes={},pitch=0,roll=0,shadow=true,scale=1,rim=null,glow=1}={}){
-  const st=STY[sty],k=st.k*scale,c=r.c,girl=sty==='girl'
+  const st=STY[sty],k=st.k*scale,c=r.c,girl=sty==='girl'||sty==='twin',un=sty==='twin'?flip(c):null
   const M=p=>{let q=mul(p,k);if(pitch||roll){q=add(rotZ(rotX(sub(q,[0,.9*k,0]),pitch),roll),[0,.9*k,0])}return add(rotY(q,yaw),pos)},Dv=d=>{let q=d;if(pitch||roll)q=rotZ(rotX(q,pitch),roll);return rotY(q,yaw)}
-  const ctr=M(po.h),qz=r.p(ctr);if(!qz)return null;const s=qz[3]*k;if(s<1)return null;if(shadow)r.shadow([pos[0],pos[1],pos[2]],.42*k,.42)
+  const ctr=M(po.h),qz=r.p(ctr);if(!qz){un&&un.off();return null};const s=qz[3]*k;if(s<1){un&&un.off();return null};if(shadow)r.shadow([pos[0],pos[1],pos[2]],.42*k,.42)
   const parts=[];const pt=(poly,z,o={})=>{if(poly)parts.push({poly,z,...o})};const dz=p=>r.v(p)[2],cap=(S,o={})=>pt(r.hull(S.map(([p,q])=>[M(p),q*k]).concat((o.pts||[]).map(p=>[M(p),.012*k]))),o.z??dz(M(mul(S.reduce((a,b)=>add(a,b[0]),[0,0,0]),1/S.length)))+(o.b||0),o)
   // spine
   const sp=p=>add(rotY(rotX(rotZ(p,po.bend),po.lean),po.twist),po.h),spd=p=>rotY(rotX(rotZ(p,po.bend),po.lean),po.twist)
@@ -113,7 +118,7 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
   const seen=new Set(),order=[];for(const p of parts){if(!p.g||s<70){order.push([p]);continue}if(seen.has(p.g))continue;seen.add(p.g);order.push(parts.filter(q=>q.g===p.g))}
   // pass 2
   const bb=poly=>{let a=1e9,b=-1e9;for(const q of poly){a=Math.min(a,q[0]);b=Math.max(b,q[0])}return[a,b]}
-  for(const G of order){if(G.length>1){c.strokeStyle=st.inn;c.lineWidth=lwpx*(girl?.9:1.4);for(const p of G){pp(p);c.stroke()}}for(const p of G){if(p.sword){sinfo=blade(r,hR,sD,sword.L,{t,k,...sword});continue}
+  for(const G of order){if(G.length>1){c.strokeStyle=st.inn;c.lineWidth=lwpx*(girl?.9:1.4);for(const p of G){pp(p);c.stroke()}}for(const p of G){if(p.sword){un&&un.off();sinfo=blade(r,hR,sD,sword.L,{t,k,...sword});un&&un.on();continue}
     pp(p);const[a,b]=bb(p.poly);let f1=st.fill,f2=st.fill2;if(p.skin){f1='#6f6488';f2='#b9adcf'}if(p.plume||p.cape){f1=girl?C.ink:'#2c2540';f2='#4b4166'}if(s>45){const g=c.createLinearGradient(a,0,b,0);if(girl){g.addColorStop(0,f2);g.addColorStop(.3,f1);g.addColorStop(1,f1)}else{g.addColorStop(0,f1);g.addColorStop(.58,f1);g.addColorStop(.62,f2);g.addColorStop(1,f2)}c.fillStyle=g}else c.fillStyle=f1
     c.fill();if(s>60&&G.length<2){c.strokeStyle=p.hair?rgba(st.inn,.75):st.inn;c.lineWidth=lwpx*(girl?.42:.7);c.stroke()}
     if(s<70)  { if(!p.head&&!p.hole) continue }
@@ -155,7 +160,7 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
     // helmet visor
     if(facing>-.05){const Q=[[-.85,.16],[0,.2],[.85,.16],[.8,-.1],[.15,-.12],[.1,-.85],[-.1,-.85],[-.15,-.12],[-.8,-.1]].map(([y,p])=>r.p(sph(y,p,1.04)));if(Q.every(Boolean)){r.path(Q);c.fillStyle='#0d0a14';c.fill()}
       for(const x of[-1,1]){const q=r.p(sph(x*.36+(eyes.x||0)*.1,.03,1.05));if(q&&vis(x*.36,.03)>.1){c.fillStyle='#fff';const z=.017*s*(eyes.fear||1);c.beginPath();c.ellipse(q[0],q[1],z*(eyes.fear?.8:1.6),z*.8,0,0,7);c.fill()}}}}
-  return{hand:hR,dir:sD,head:M(hc),sword:sinfo,M,s}}
+  un&&un.off();return{hand:hR,dir:sD,head:M(hc),sword:sinfo,M,s}}
 
 /* THE CONFESSOR: a very tall white listener on stilt legs, with a ring of silent bells. */
 export function confessor(r,{pos=[0,0,0],yaw=0,t=0,lean=0,legs=2.6,phase=0,stride=0,tilt=0,open=0,hands=null,ring=1,scale=1,wind=[0,0,0],px=0}={}){
