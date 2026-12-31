@@ -15,7 +15,7 @@ const en=id=>TIM.lines.find(l=>l.id===id).end
 const CF=(r,o)=>confessor(r,{yaw:PI,legs:1.0,open:1,ring:null,hands:[[.8,.5,.4],[-.8,.5,.4]],...o})
 const L_=-PI/2,R_=PI/2,FULL=(L=5,o={})=>({L,w:.85,core:1.9,...o})
 // ---- the throne hall: tall windows, pillars
-function hall(r,t,{lit=1}={}){r.sky({top:'#0a080e',mid:'#17131f',hor:'#2f2740',blocks:0});r.ground({col:'#241d31',tile:1.5,line:'#5b5077'});
+export function hall(r,t,{lit=1}={}){r.sky({top:'#0a080e',mid:'#17131f',hor:'#2f2740',blocks:0});r.ground({col:'#241d31',tile:1.5,line:'#5b5077'});
   r.at(30,()=>{r.box(0,0,11,34,20,.5,'#1f1a2c',{line:C.dim});for(const x of[-8,-4,0,4,8]){const g=[[x-1.1,2.6,10.6],[x+1.1,2.6,10.6],[x+1.1,8.4,10.6],[x,10.2,10.6],[x-1.1,8.4,10.6]];r.poly(g,mixc('#3a3249','#8a7da8',lit),C.line,6);r.line([x,2.6,10.5],[x,10.2,10.5],'#1f1a2c',.14);for(const y of[4.4,6.4,8.3])r.line([x-1.1,y,10.5],[x+1.1,y,10.5],'#1f1a2c',.12)}});
   for(const s of[-1,1])for(const z of[2.5,7])r.at([s*5,0,z],()=>{r.box(s*5,0,z,1.1,14,1.1,'#352c47',{line:C.line});r.box(s*5,0,z,1.6,.5,1.6,'#4a405f',{line:C.line})})}
 // ---- the monster. p = middle of its base, S = size. mouth 0..1, eye 0..1 (open), white 0..1 (Hush's own eyes), crown 0..1, cut 0..1 (turned to dust from the top)

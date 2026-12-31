@@ -146,6 +146,7 @@ export function figure(r,po,{pos=[0,0,0],yaw=0,sty='girl',t=0,wind=[0,0,0],sword
         const F=[[.95,.95],[1.25,.3],[1.32,-.28],[1.08,.05],[.86,.36],[.62,.16],[.45,.42],[.1,.18],[-.2,.36],[-.62,.02],[-.72,.24],[-1.12,-.3],[-1.22,.2],[-1.05,.75],[-.3,1.2],[.4,1.25]];const Q=F.map(([y,p])=>r.p(sph(clamp(y,-1.45,1.45),p,1.075)));if(Q.every(Boolean)){r.path(Q);c.fillStyle='#120e19';c.fill();c.strokeStyle=st.inn;c.lineWidth=lwpx*.5;c.stroke()
           for(const[a,b]of[[[.42,1.15],[.1,.32]],[[.42,1.15],[-.5,.22]],[[.42,1.15],[.7,.4]],[[.3,1.2],[-.95,.1]],[[.45,1.1],[1.1,.3]]]){const q=[];for(let i=0;i<=6;i++){const u=i/6;q.push(r.p(sph(mix(a[0],b[0],u**1.3),mix(a[1],b[1],u)+.12*sin(u*PI),1.08)))}if(q.every(Boolean)){r.path(q,false);c.strokeStyle='#3d3451';c.lineWidth=lwpx*.45;c.stroke()}}}}
       // crown
+      if(e.bare)return   // no crown on her head
       const N=10,zig=[],bs=[];for(let i=0;i<N;i++){const a=i/N*2*PI,tp=i%2===0,h=tp?(i===0?.19:.15):.055,rad=.098+(tp?.028:.008);zig.push([rad*sin(a),HR*.93+h,rad*cos(a)-.0]);bs.push([.098*sin(a),HR*.93,.098*cos(a)])}
       const z3=zig.map(HP),b3=bs.map(HP),fs=[];for(let i=0;i<N;i++){const j=(i+1)%N;fs.push([dz(mix(z3[i],b3[j],.5)),[b3[i],b3[j],z3[j],z3[i]],z3[i],z3[j],b3[i],b3[j]])}fs.sort((a,b)=>b[0]-a[0]);const cl=e.crown?mixc('#ece4ff',C.rose,e.crown):'#ece4ff'
       const zm=dz(HP([0,HR,0]));for(const f of fs){const q=f[0]>zm?mixc(cl,'#3d3451',.65):cl;r.poly(f[1],'#120e19',null);r.line(f[2],f[3],q,.0095*k,1.5);r.line(f[4],f[5],q,.0095*k,1.5)}return}

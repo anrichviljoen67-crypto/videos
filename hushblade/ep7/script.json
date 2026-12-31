@@ -1,0 +1,128 @@
+[
+[
+"hook",
+"My best friend is trying to cut my head off.",
+0.1
+],
+[
+"empty",
+"And all I have is a frying pan.",
+1.5
+],
+[
+"rule",
+"A sword is made of your worst secret. Say it out loud, and it turns to dust.",
+0.2
+],
+[
+"pick",
+"So what is she hiding? I pick B.",
+0.2
+],
+[
+"say",
+"You want my crown!",
+0.3
+],
+[
+"half",
+"And her sword breaks. But only half of it.",
+0.25
+],
+[
+"right",
+"So I am half right. She still swings the other half.",
+0.15
+],
+[
+"pip",
+"Pip throws his sandwich. She eats it.",
+0.45
+],
+[
+"aim",
+"Then I see it. She never aims at me.",
+0.25
+],
+[
+"crown",
+"She only aims at the crown.",
+0.35
+],
+[
+"still",
+"So I stop running. And I stand still.",
+0.3
+],
+[
+"fin",
+"Finally.",
+0.5,
+"af_bella",
+0.95
+],
+[
+"off",
+"One swing. And my crown flies off.",
+0.3
+],
+[
+"mem",
+"And I remember everything.",
+0.3
+],
+[
+"room",
+"Our bedroom. Our birthday. Her face.",
+0.25
+],
+[
+"ate",
+"That crown was eating my memories.",
+0.3
+],
+[
+"you",
+"You put it on me.",
+0.4,
+"af_heart",
+0.95
+],
+[
+"dust",
+"And the rest of her sword turns to dust.",
+0.25
+],
+[
+"sis",
+"She is not my friend. She is my sister.",
+0.3
+],
+[
+"hug",
+"So I hug her.",
+0.5
+],
+[
+"but",
+"But she is wearing one too.",
+0.3
+],
+[
+"who",
+"Who are you?",
+0.5,
+"af_bella",
+0.92
+],
+[
+"vote",
+"So, A, I pull off her crown. B, I find out who made it.",
+0.15
+],
+[
+"tell",
+"Quick. She is forgetting me.",
+0.95
+]
+]

@@ -218,3 +218,18 @@ Build: `python voice.py 6`, `python sound.py 6`, `bash tools/render.sh 6`.
 - Hush is Nova now, with no secret and no sword. Characters may still call her Hush.
 - Her friend has the biggest sword, so the biggest secret. Her name has not been said yet.
 - The Confessor has no bells and is on their side.
+
+## Season 2, Episode 7: "She wants my crown" (made 31 December 2026)
+
+Option B, picked by Hush herself (no real vote result was used).
+
+- Her best friend swings a huge sword; Hush has a frying pan.
+- Rule again, with a new joke (the knight sleeps with a teddy, Pip shouts it).
+- "You want my crown!" breaks HALF the sword, so it is half the secret.
+- She only ever aims at the crown. Hush stands still, the crown flies off, and all her memories come back.
+- The crown was EATING Hush's memories (seen as a crown with teeth and small rose eyes). Her friend put it on her. That is the other half of the secret.
+- The friend is her SISTER. Her name, LUNA, is only written on one photo; nobody has said it out loud yet.
+- They hug, but the sister wears a crown too, and it eats Hush out of her memory: "Who are you?"
+- Vote: A = pull off her crown, B = find out who made it.
+
+Keep for later: Hush now has NO crown (draw her with `eyes:{bare:1}`). Why the sister put it on her is still open. The Crown Maker is only seen as a dark shape with a hammer and shelves of crowns.
