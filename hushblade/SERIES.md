@@ -14,7 +14,7 @@
 2. **She can hear me thinking.** Escape from the Confessor. New rule: a secret two people share splits the sword in half. Somebody in the city is holding the other half of hers.
 3. **The boy with no sword.** A kid whose blade won't appear, because he has told everyone everything. The only person nobody can beat.
 4. **Two halves.** She finds the other half of her sword, in the captain's prison, in the hand of someone wearing the same crown.
-5. **The Confessor's secret.** Why she has no sword: she gave it away. To Hush.
+5. **The Confessor's secret.** Why she has no sword: she gave it away, to the two queens (Hush and her friend). It is the name of the thing asleep under the castle.
 6. **Say it.** Hush learns what she did. Saying it saves the city and leaves her with no sword at all.
 
 Answer to the episode 1 vote (keep private): both. She is the queen, and she stole the crown from herself: she had her own memory cut out to hide where the real danger is.
@@ -149,3 +149,35 @@ Build: `python voice.py 3`, `python sound.py 3`, `EP=3 node src/render.mjs from 
 - Choose fast. The bells just stopped.
 
 Build: `python voice.py 4`, `python sound.py 4`, `EP=4 node src/render.mjs from to out.mp4`.
+
+## Episode 5 script
+**The Confessor's secret** (62 seconds, 67 shots). Episode 4 vote: B, stop her (the user's result, credited on screen). The halves snap into one whole sword, so the Confessor hears it. She can't hear Pip's sandwich coming, because he doesn't think. Her bells smash (she has none from then on, and none in the opening, which is the same moment). The giant sword was hers: it is the name of the thing under the castle, written on screen only as "N _ _ _". Two queens took it, one to guard it and one to forget it. Hush locked the thing out, not her friend in. Now the sword is whole, the thing wakes.
+
+- The monster who hunts me just fell to her knees.
+- And she called me, Your Majesty.
+- One minute earlier.
+- My friend is about to say our secret. You voted, stop her.
+- So I do.
+- And our two halves snap into one giant sword.
+- Small problem. It is also the loudest sword in the world.
+- And the Confessor drops right on top of us.
+- I swing. She hears it coming.
+- My friend swings. She hears that too.
+- So Pip throws his sandwich.
+- She never heard it coming. Pip doesn't think before he throws.
+- Her bells smash. And everything goes quiet.
+- So for once, I listen to her. Nothing. No secret. No sword.
+- Where is your secret, I ask.
+- The Confessor: You are holding it.
+- She used to have the biggest sword in the city. Because she knew one name.
+- The name of the thing that sleeps under the castle.
+- It was too heavy to carry. So she gave it to two queens.
+- One to guard it. And one to forget it.
+- So I never locked my friend in. I locked that thing out.
+- But now our sword is whole again. And something is waking up.
+- So, A, I say its name, and lose my sword. B, I keep my sword, and fight.
+- Quick. It just opened its eyes.
+
+For the finale: everyone is afraid that saying the name wakes it. The rule of the world says the opposite: the thing is made of a secret, so saying its name turns it to dust, and Hush's sword with it. The name is not decided yet. Don't give this away before episode 6.
+
+Build: `python voice.py 5`, `python sound.py 5`, `EP=5 node src/render.mjs from to out.mp4`.
