@@ -83,3 +83,9 @@ Automatic posting is described in `AUTOPILOT.md`.
 **YouTube title:** The monster ate my throne. Then Pip asked its NAME 👁️ HUSHBLADE Ep 6 (Finale)
 
 **Caption:** One word can stop the monster, and I forgot the word. 😭 So Pip just asked it. Season finale! 👑 Now my friend has a new sword, and it is bigger than mine. What is she hiding? A: she woke the monster. B: she wants my crown. Tell me, before she swings 🗡️ #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 31 December 2026
+- YouTube: https://www.youtube.com/watch?v=7ZxmXOQBWa8
+- Instagram: https://www.instagram.com/reel/DhmxKKzoKN2/
+- Facebook: https://www.facebook.com/reel/2683233065437542/
+- TikTok: published on hushblade1 (the service gives no link)
