@@ -75,7 +75,7 @@ x=V+bed; x[-int(.03*SR):]*=np.linspace(1,0,int(.03*SR))[:,None]
 mt=pyln.Meter(SR)
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 for _ in range(4):
-    x*=10**((-14-mt.integrated_loudness(x))/20); pk=maximum_filter1d(np.abs(x).max(1),481); g=np.minimum(1,.84/np.maximum(pk,1e-6)); g=uniform_filter1d(g,481); x=x*g[:,None]
-x=np.clip(x,-.87,.87)
+    x*=10**((-14-mt.integrated_loudness(x))/20); pk=maximum_filter1d(np.abs(x).max(1),481); g=np.minimum(1,.74/np.maximum(pk,1e-6)); g=uniform_filter1d(g,481); x=x*g[:,None]
+x=np.clip(x,-.78,.78)   # leaves room for the peaks that AAC adds
 print("loudness %.1f LUFS, peak %.2f dBFS"%(mt.integrated_loudness(x),20*np.log10(np.abs(x).max())))
 sf.write(P/"audio/mix.wav",x,SR,subtype="PCM_24")
