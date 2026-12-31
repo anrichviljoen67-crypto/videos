@@ -70,3 +70,9 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 **YouTube title:** The monster just called me YOUR MAJESTY 👑 HUSHBLADE Ep 5
 
 **Caption:** You voted "stop her", so I did. Now our sword is whole again, and it woke something up under the castle. 👁️🗡️ A: I say its name, and lose my sword. B: I keep my sword, and fight it. Quick, it just opened its eyes 👑 #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 31 December 2026
+- YouTube: https://www.youtube.com/watch?v=th78FHEoTLU
+- Instagram: https://www.instagram.com/reel/DhmfBldOeyC/
+- Facebook: https://facebook.com/1478494428687560_122095377153612989
+- TikTok: published on hushblade1 (the service gives no link)
