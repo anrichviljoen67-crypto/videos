@@ -76,3 +76,5 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 - Instagram: https://www.instagram.com/reel/DhmfBldOeyC/
 - Facebook: https://facebook.com/1478494428687560_122095377153612989
 - TikTok: published on hushblade1 (the service gives no link)
+
+Automatic posting is described in `AUTOPILOT.md`.
