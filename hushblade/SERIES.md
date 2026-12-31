@@ -181,3 +181,40 @@ Build: `python voice.py 4`, `python sound.py 4`, `EP=4 node src/render.mjs from 
 For the finale: everyone is afraid that saying the name wakes it. The rule of the world says the opposite: the thing is made of a secret, so saying its name turns it to dust, and Hush's sword with it. The name is not decided yet. Don't give this away before episode 6.
 
 Build: `python voice.py 5`, `python sound.py 5`, `EP=5 node src/render.mjs from to out.mp4`.
+
+## Episode 6 script
+**Say it** (63 seconds, 76 shots, season finale). Episode 5 vote: no result from the user, so Claude chose A, say its name, because it pays off the rule of the world (saying a secret turns it to dust) and shows whose name it is. On screen it is Hush's own pick. The name is **Nova**, and it is Hush's own name: as a small girl she put everything she was scared of into one monster and gave it her name. She forgot the monster and her name together. Pip gets the monster to stop by asking its name. Nobody ever had. Saying it turns the monster and Hush's sword to dust, and the Confessor falls out unhurt. New place: the throne hall. Then her friend grows a new sword, bigger than Hush's ever was.
+
+- The monster under the castle just ate my throne.
+- One word can stop it. And I forgot the word.
+- A, say its name. B, fight it. I pick A.
+- Small problem. I am the queen who had to forget it.
+- So I ask my friend. She tells me.
+- What? She tells me again.
+- The Confessor knows it too. But the monster eats her.
+- My sword just makes it angry. So we run.
+- And Pip stops. Pip never thinks. He just asks it.
+- Pip: Hi. What's your name?
+- And the monster stops. Nobody ever asked.
+- It has my eyes. It is wearing my crown.
+- When I was small, I was scared of everything.
+- So I put all of it into one monster. And I gave it my name.
+- That is my worst secret. The monster is me.
+- So I say it.
+- Nova.
+- And the monster turns to dust. And so does my sword.
+- The Confessor falls out. She is fine.
+- No sword. No secret. But now I have a name.
+- Then something lights up behind me.
+- My friend has a new sword. And it is bigger than mine.
+- So what is she hiding? A, she woke the monster. B, she wants my crown.
+- Tell me, before she swings.
+
+Vote: A, she woke the monster. B, she wants my crown.
+
+Build: `python voice.py 6`, `python sound.py 6`, `bash tools/render.sh 6`.
+
+## Season 2 (from here)
+- Hush is Nova now, with no secret and no sword. Characters may still call her Hush.
+- Her friend has the biggest sword, so the biggest secret. Her name has not been said yet.
+- The Confessor has no bells and is on their side.

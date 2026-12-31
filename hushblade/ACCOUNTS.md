@@ -78,3 +78,8 @@ Same name and handle everywhere. If `hushblade` is taken on any one of them, use
 - TikTok: published on hushblade1 (the service gives no link)
 
 Automatic posting is described in `AUTOPILOT.md`.
+
+## Episode 6 post
+**YouTube title:** The monster ate my throne. Then Pip asked its NAME 👁️ HUSHBLADE Ep 6 (Finale)
+
+**Caption:** One word can stop the monster, and I forgot the word. 😭 So Pip just asked it. Season finale! 👑 Now my friend has a new sword, and it is bigger than mine. What is she hiding? A: she woke the monster. B: she wants my crown. Tell me, before she swings 🗡️ #animation #swordfight #animatedseries #storytime #hushblade
