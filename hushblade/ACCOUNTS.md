@@ -97,6 +97,6 @@ Automatic posting is described in `AUTOPILOT.md`.
 
 **Posted:** 31 December 2026
 - YouTube: https://www.youtube.com/watch?v=q5ztqUDbZAU
-- Instagram: sent to Buffer, still sending when last checked
+- Instagram: https://www.instagram.com/reel/DhnNCvEvNlU/
 - Facebook: https://www.facebook.com/reel/1450201196899634/
 - TikTok: published on hushblade1 (the service gives no link)
