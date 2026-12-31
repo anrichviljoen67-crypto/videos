@@ -94,3 +94,9 @@ Automatic posting is described in `AUTOPILOT.md`.
 **YouTube title:** She only ever swings at my CROWN. Now I know why 👑 HUSHBLADE Ep 7 (Season 2)
 
 **Caption:** My best friend has a giant sword. I have a frying pan. 🍳 But she never swings at me, only at my crown. Season 2 starts here! And the crown? It bites. 😳 What do I do next? A: pull off her crown. B: find out who made it. Tell me quick, before she forgets me 🗡️ #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 31 December 2026
+- YouTube: https://www.youtube.com/watch?v=q5ztqUDbZAU
+- Instagram: sent to Buffer, still sending when last checked
+- Facebook: https://www.facebook.com/reel/1450201196899634/
+- TikTok: published on hushblade1 (the service gives no link)
