@@ -246,3 +246,15 @@ Option A, picked by Hush herself (no real vote result was used).
 - "Why is your sword so big?" Vote: A = tell her the truth, B = lie.
 
 Keep for later: WHY Hush bought crowns that eat memories is still open. Neither sister has a crown now (`bare:1` for both). Luna does not know yet. The Crown Maker was paid, and is still only a dark shape.
+
+## Season 2, Episode 9: "Every lie makes it bigger" (made 1 January 2027)
+
+Option B, picked by Hush herself (no real vote result was used).
+
+- New rule: every LIE makes your sword bigger.
+- Hush lies about her sword ("It was on sale!", "It is a very big spoon!", "No!") until it knocks the moon out of the sky. The moon has a face. It is GONE from the sky from here on, until a later episode brings it back (set `r.nomoon`).
+- The whole world can see the sword, and so can the Crown Maker. He walks in, does not fight, and says four words: "Nova bought your crown." Her secret is out, so the biggest sword in the world turns to dust.
+- Luna: "Is that true?" Hush has no sword and no more lies.
+- The Crown Maker holds out a new crown that makes Luna forget. Vote: A = make her forget, B = let her hate me.
+
+Keep for later: WHY Hush bought the crowns is still open. The Crown Maker (`man` in `shots9.mjs`) speaks with `am_onyx` at 0.85.

@@ -16,8 +16,8 @@ export const TOTAL=TIM.total
 const en=id=>TIM.lines.find(l=>l.id===id).end
 const L_=-PI/2,R_=PI/2,PALE='#fbf8ff',B=(o={})=>({bare:1,...o}),BIG=(L=9,o={})=>({L,w:1.5,core:2,...o}),TINY={L:.34,w:.16,core:2}
 const cut=h=>swing(HI1,HI2,HIM,h)
-const luna=(r,po,o)=>twin(r,po,{yaw:PI,...o}),hush=(r,po,o)=>figure(r,po,{yaw:PI,...o,eyes:B(o.eyes)})
-const fist=(r,p,k)=>{circ(r,p,.3*k,C.ink,C.line,.02*k)}
+export const luna=(r,po,o)=>twin(r,po,{yaw:PI,...o}),hush=(r,po,o)=>figure(r,po,{yaw:PI,...o,eyes:B(o.eyes)})
+export const fist=(r,p,k)=>{circ(r,p,.3*k,C.ink,C.line,.02*k)}
 // the crown cut in two halves that fall apart
 const halves=(r,p,k,m,t,d)=>{const q=r.p(p);if(!q)return;const c=r.c,s=q[3];for(const z of[-1,1]){c.save();c.translate(q[0]+z*d*s,q[1]+d*d*1.2*s);c.rotate(z*d*.9);c.beginPath();c.rect(z<0?-3000:0,-3000,3000,6000);c.clip();c.translate(-q[0],-q[1]);biter(r,p,k,m,t);c.restore()}}
 // writing on the inside of the crown
@@ -79,8 +79,8 @@ shot(w('nova',0)-.1,'CU',(r,t,u)=>{cam(r,t,u,[[.25,1.42,-1.6],[0,1.42,-1.3]],[[0
 shot(w('nova',1)-.01,'W',(r,t,u)=>{const k=ein(t,0,.5);cam(r,t,u,[[-1.4,1.1,-5.2],[0,1.2,-4.6]],[[0,1.35,0],[0,1.35,0]],{roll:[-.06,.04],shake:3+kick(t,.5,50,.3)});roof(r);r.at([.4,0,.1],()=>hush(r,pose({R:[.42,1.2,.1],L:[-.42,1.2,.1],lean:-.2*lin(t,.45,.6)}),{pos:[.5,0,.1],yaw:L_-.35,t,wind:wind(-.7,.2),eyes:WIDE}));r.at([-.3,0,0],()=>luna(r,{...run(t,{sp:2.8}),R:[.3,1.35,.55],L:[-.3,1.3,.55]},{pos:[mix(-2.1,.12,k),.25*sin(k*PI),0],yaw:R_,t,wind:wind(-1.8,.3),eyes:B({big:1.1})}));r.flush();r.speed(.25)})
 shot(w('hug',0)-.1,'XW',(r,t,u)=>{cam(r,t,u,[[0,1.6,-8.6],[0,1.8,-7.4]],[[0,2.5,0],[0,2.6,0]],{roll:[.07,-.04]});rose(r);for(const[x,f]of[[-.45,1],[.45,0]])r.at([x,0,0],()=>(f?hush:luna)(r,pose({R:[.4,1.45+.1*sin(t*9),.05],L:[-.4,1.45+.1*cos(t*9),.05]}),{pos:[x,.1*Math.abs(sin(t*9)),0],t,wind:wind(0,.8),eyes:B({big:1.1})}));r.flush();['cake day','first swords','Nova + Luna','snow','our hideout','the duck'].forEach((s,i)=>{const k=eout(t,i*.06,.45+i*.06),a=-.25+i/5*(PI+.5)+.12*sin(t*2);card(r,[cos(a)*1.75*k,2.7+sin(a)*2.0*k,-.5],1.35*k+.01,.2*sin(i*3+t*2),s)});petals(r,t*2,{size:.03});r.flash(.6*(1-lin(t,0,.25)),'#ffd0dc')})
 const HUG=pose({R:[.24,1.22,.4],L:[-.24,1.16,.4],lean:.12,hr:.14,hp:.1})
-const pair=(r,t,a={},b={},pa={},pb={})=>{r.at([.16,0,.12],()=>luna(r,{...HUG,...pa},{pos:[.2,0,.12],yaw:L_-.35,t,wind:wind(-.3,.15),eyes:B({open:.12,...a})}));r.at([-.16,0,0],()=>hush(r,{...HUG,...pb},{pos:[-.2,0,0],yaw:R_+.35,t,wind:wind(-.7,.15),eyes:{open:.12,...b}}))}
-const BL=(r,t,x=-1.3,z=1.2,L=14,w0=1.2)=>r.at([x,0,z],()=>blade(r,[x,.55,z],[.03,1,0],L,{w:w0,core:2,t}))
+export const pair=(r,t,a={},b={},pa={},pb={})=>{r.at([.16,0,.12],()=>luna(r,{...HUG,...pa},{pos:[.2,0,.12],yaw:L_-.35,t,wind:wind(-.3,.15),eyes:B({open:.12,...a})}));r.at([-.16,0,0],()=>hush(r,{...HUG,...pb},{pos:[-.2,0,0],yaw:R_+.35,t,wind:wind(-.7,.15),eyes:{open:.12,...b}}))}
+export const BL=(r,t,x=-1.3,z=1.2,L=14,w0=1.2)=>r.at([x,0,z],()=>blade(r,[x,.55,z],[.03,1,0],L,{w:w0,core:2,t}))
 shot(w('hug',3)-.05,'CU',(r,t,u)=>{cam(r,t,u,[[-.45,1.42,-2.0],[0,1.42,-1.7]],[[0,1.38,0],[0,1.4,0]],{roll:[-.04,.03]});roof(r);BL(r,t,-1.15,1.6);pair(r,t);r.flush();r.motes(t,{at:[0,.7,-.2],box:[2.4,2,.8],size:.012,star:3})},{z:1.05})
 shot(w('look',0)-.1,'M',(r,t,u)=>{cam(r,t,u,[[.8,1.2,-3.1],[-.05,1.35,-2.7]],[[0,1.5,0],[0,1.6,0]],{roll:[.05,-.04]});roof(r);BL(r,t,-.95,1.4);const k=ss(t,.15,.4);pair(r,t,{open:mix(.12,1.2,k),y:-.9*k,x:-.4},{},{hp:mix(.1,-.25,k)});r.flush()},{z:1.0})
 shot(w('look',2)-.05,'XW',(r,t,u)=>{const k=ss(t,0,.8);cam(r,t,u,[[1.2,.7,-7.4],[.8,.5,-7.8]],[[-.4,2.2,0],[-.6,6.5,0]],{roll:[-.07,.05],shake:2});roof(r);BL(r,t,-.9,1.0,17,1.7);pair(r,t,{open:1},{});r.flush();petals(r,t,{size:.03});rings(r,[-.6,5,0],t,{a:.35})})
@@ -89,7 +89,7 @@ shot(w('big',4)-.05,'XCU',(r,t,u)=>{cam(r,t,u,[[.1,1.44,-1.0],[0,1.43,-.76]],[[0
 // ================================================================ the vote
 export const VOTE={at:[w('vote',1),w('vote',7)],A:'TELL HER THE TRUTH',B:'LIE TO HER'}
 export const COLD=/^(castle|crown|crowns|queen|scared|half|ran|remember)$/
-const HOLD=pose({R:[.52,1.15,.2],L:[-.36,.95,.15],sw:[.04,1,.02]})
+export const HOLD=pose({R:[.52,1.15,.2],L:[-.36,.95,.15],sw:[.04,1,.02]})
 shot(w('vote',0)-.1,'W',(r,t,u)=>{cam(r,t,u,[[-1.6,1.1,-6.0],[.1,1.2,-5.4]],[[0,2.0,0],[0,2.05,0]],{roll:[.07,-.04]});roof(r);r.at([-.6,0,0],()=>hush(r,HOLD,{pos:[-.6,0,0],yaw:PI+.2,t,wind:wind(-.8,.2),sword:BIG(8,{w:1.2}),eyes:{...WIDE,x:.7}}));r.at([.8,0,0],()=>luna(r,pose({R:[.3,1.0,.3],L:[-.3,1.0,.3],hr:.15}),{pos:[.8,0,0],yaw:PI+.5,t,wind:wind(-.8,.1),eyes:B({big:1.05,x:-.6})}));r.flush();word(r,[.8,2.15,0],'?',.3,1,.1*sin(t*6),PALE)})
 const DH=w('vote',6)-w('vote',3)+.1
 shot(w('vote',3)-.05,'M',(r,t,u)=>{cam(r,t,u,[[.9,1.1,-3.5],[-.05,1.2,-3.1]],[[0,1.55,0],[0,1.6,0]],{roll:[-.07,.05],shake:kick(t,DH,60,.3)});rose(r);const [a,D]=hilt(HOLD,{yaw:PI});r.at([0,0,0],()=>hush(r,HOLD,{t,wind:wind(.3,.2),...(t<DH?{sword:{L:4,w:.9,core:2,crack:lin(t,0,DH)}}:{}),eyes:SAD}));crumb(r,Math.max(0,t-DH)*.9,a,D,3,.6,'v8');r.flush();word(r,[.1,2.0,-.1],'it was me',.16,eout(t,.15,.3),-.05,PALE);petals(r,t)},{z:1.0})

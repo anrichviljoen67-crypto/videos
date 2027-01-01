@@ -111,3 +111,8 @@ Automatic posting is described in `AUTOPILOT.md`.
 - Instagram: https://www.instagram.com/reel/DhpV7NgS8jX/
 - Facebook: https://www.facebook.com/reel/1360868162835436/
 - TikTok: published on hushblade1 (the service gives no link)
+
+## Episode 9 post
+**YouTube title:** Every LIE makes my sword bigger. It hit the MOON 🌙 HUSHBLADE Ep 9
+
+**Caption:** I told my sister my giant sword is a very big spoon. 🥄 She did not believe me. And every lie makes it BIGGER. Sorry, moon 🌙 Now the Crown Maker told her everything. 😭 A: make her forget. B: let her hate me. Quick, she is starting to cry 🗡️ #animation #swordfight #animatedseries #storytime #hushblade

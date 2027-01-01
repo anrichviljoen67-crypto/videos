@@ -1,0 +1,138 @@
+[
+[
+"hook",
+"I just lied to my sister.",
+0.1
+],
+[
+"moon",
+"And my sword hit the moon.",
+1.5
+],
+[
+"rule",
+"A sword is made of your secrets. So every lie makes it bigger.",
+0.2
+],
+[
+"pick",
+"She asked why mine is so big.",
+0.25
+],
+[
+"pb",
+"I pick B. I lie.",
+0.25
+],
+[
+"sale",
+"It was on sale!",
+0.3,
+"af_heart",
+1.08
+],
+[
+"big1",
+"And my sword grows.",
+0.3
+],
+[
+"spoon",
+"It is a very big spoon!",
+0.3,
+"af_heart",
+1.08
+],
+[
+"big2",
+"It grows a lot.",
+0.35
+],
+[
+"ask",
+"Nova. Are you hiding something?",
+0.35,
+"af_bella",
+0.93
+],
+[
+"no",
+"No!",
+0.3,
+"af_heart",
+1.0
+],
+[
+"hit",
+"And there goes the moon.",
+0.35
+],
+[
+"see",
+"Now everyone can see my sword. And so can he.",
+0.3
+],
+[
+"mk",
+"The Crown Maker.",
+0.35,
+"af_heart",
+0.93
+],
+[
+"walk",
+"He does not fight me. He just talks.",
+0.35
+],
+[
+"say",
+"Nova bought your crown.",
+0.35,
+"am_onyx",
+0.85
+],
+[
+"four",
+"Four words. And the biggest sword in the world is dust.",
+0.3
+],
+[
+"look",
+"My sister looks at me.",
+0.35
+],
+[
+"true",
+"Is that true?",
+0.35,
+"af_bella",
+0.88
+],
+[
+"none",
+"I have no sword. And no more lies.",
+0.35
+],
+[
+"hold",
+"Then he holds out a new crown.",
+0.35
+],
+[
+"put",
+"Put it on her. She will forget.",
+0.3,
+"am_onyx",
+0.88
+],
+[
+"vote",
+"So, A, I put it on her. B, I let her hate me.",
+0.3
+],
+[
+"tell",
+"Quick. She is starting to cry.",
+0.95
+]
+]
