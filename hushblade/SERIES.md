@@ -233,3 +233,16 @@ Option B, picked by Hush herself (no real vote result was used).
 - Vote: A = pull off her crown, B = find out who made it.
 
 Keep for later: Hush now has NO crown (draw her with `eyes:{bare:1}`). Why the sister put it on her is still open. The Crown Maker is only seen as a dark shape with a hammer and shelves of crowns.
+
+## Season 2, Episode 8: "No secrets left" (made 1 January 2027)
+
+Option A, picked by Hush herself (no real vote result was used).
+
+- The sister's crown bites Hush and eats her out of the sister's memory ("Nice to meet you, lady").
+- Only a sword can cut a crown off. A sword is made of your worst secret. Hush has no secrets left.
+- She makes a small one on purpose: she ate Pip's last sandwich. It gives a TINY sword. Pip hears her, so it turns to dust.
+- Writing inside the crown: "made for Luna, paid by Nova". Hush bought both crowns herself. That is her worst secret ever, and the sword breaks through the castle roof.
+- One swing cuts the crown off. Luna (the sister, name now said out loud) remembers everything and hugs her.
+- "Why is your sword so big?" Vote: A = tell her the truth, B = lie.
+
+Keep for later: WHY Hush bought crowns that eat memories is still open. Neither sister has a crown now (`bare:1` for both). Luna does not know yet. The Crown Maker was paid, and is still only a dark shape.

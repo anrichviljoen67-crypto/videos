@@ -100,3 +100,8 @@ Automatic posting is described in `AUTOPILOT.md`.
 - Instagram: https://www.instagram.com/reel/DhnNCvEvNlU/
 - Facebook: https://www.facebook.com/reel/1450201196899634/
 - TikTok: published on hushblade1 (the service gives no link)
+
+## Episode 8 post
+**YouTube title:** I need a SECRET to save her, and I have none left 😳 HUSHBLADE Ep 8
+
+**Caption:** My sister's crown bit me. 😭 Only a sword can cut it off, and swords are made of secrets. I have none left. So... sorry about your sandwich, Pip 🥪 Now my sword is WAY too big and she wants to know why. A: tell her the truth. B: lie to her. Quick, she is asking again 🗡️ #animation #swordfight #animatedseries #storytime #hushblade

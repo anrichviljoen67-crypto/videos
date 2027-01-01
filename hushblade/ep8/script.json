@@ -1,0 +1,134 @@
+[
+[
+"hook",
+"My sister's crown just bit me.",
+0.1
+],
+[
+"eat",
+"And it is eating me out of her head.",
+1.5
+],
+[
+"rule",
+"Only a sword can cut it off. And a sword is made of your worst secret.",
+0.2
+],
+[
+"none",
+"Small problem. I have no secrets left.",
+0.3
+],
+[
+"pick",
+"So I pick A. I pull it off!",
+0.25
+],
+[
+"hard",
+"It bites harder. She forgets my name.",
+0.3
+],
+[
+"lady",
+"Nice to meet you, lady.",
+0.4,
+"af_bella",
+0.97
+],
+[
+"need",
+"I need a secret. Fast!",
+0.25
+],
+[
+"ate",
+"I ate Pip's last sandwich.",
+0.35
+],
+[
+"tiny",
+"And I get a sword. A tiny one.",
+0.35
+],
+[
+"what",
+"You ate my sandwich?",
+0.3,
+"af_jessica+1.25",
+1.08
+],
+[
+"gone",
+"He heard me. So now it is dust.",
+0.35
+],
+[
+"ins",
+"Then I see words inside her crown.",
+0.3
+],
+[
+"made",
+"Made for Luna. Paid for by Nova.",
+0.35
+],
+[
+"me",
+"Nova is me.",
+0.5,
+"af_heart",
+0.93
+],
+[
+"buy",
+"I bought the crowns.",
+0.45,
+"af_heart",
+0.93
+],
+[
+"grow",
+"And there it is. My worst secret ever.",
+0.3
+],
+[
+"cut",
+"One swing. Her crown is gone.",
+0.3
+],
+[
+"nova",
+"Nova! You found me!",
+0.3,
+"af_bella",
+1.0
+],
+[
+"hug",
+"She remembers everything. She hugs me.",
+0.3
+],
+[
+"look",
+"Then she looks up.",
+0.4
+],
+[
+"big",
+"Why is your sword so big?",
+0.4,
+"af_bella",
+0.92
+],
+[
+"vote",
+"So, A, I tell her the truth. B, I lie.",
+0.3
+],
+[
+"tell",
+"Quick. She is asking again.",
+0.95
+]
+]
