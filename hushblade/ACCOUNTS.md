@@ -116,3 +116,9 @@ Automatic posting is described in `AUTOPILOT.md`.
 **YouTube title:** Every LIE makes my sword bigger. It hit the MOON 🌙 HUSHBLADE Ep 9
 
 **Caption:** I told my sister my giant sword is a very big spoon. 🥄 She did not believe me. And every lie makes it BIGGER. Sorry, moon 🌙 Now the Crown Maker told her everything. 😭 A: make her forget. B: let her hate me. Quick, she is starting to cry 🗡️ #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 1 January 2027
+- YouTube: https://www.youtube.com/watch?v=Iz4QehRbHSo
+- Instagram: sent to Buffer, still sending when last checked
+- Facebook: https://www.facebook.com/reel/2298328697416260/
+- TikTok: published on hushblade1 (the service gives no link)
