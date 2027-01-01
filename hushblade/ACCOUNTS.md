@@ -105,3 +105,9 @@ Automatic posting is described in `AUTOPILOT.md`.
 **YouTube title:** I need a SECRET to save her, and I have none left 😳 HUSHBLADE Ep 8
 
 **Caption:** My sister's crown bit me. 😭 Only a sword can cut it off, and swords are made of secrets. I have none left. So... sorry about your sandwich, Pip 🥪 Now my sword is WAY too big and she wants to know why. A: tell her the truth. B: lie to her. Quick, she is asking again 🗡️ #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 1 January 2027
+- YouTube: https://www.youtube.com/watch?v=prRWBrqk0UU
+- Instagram: https://www.instagram.com/reel/DhpV7NgS8jX/
+- Facebook: https://www.facebook.com/reel/1360868162835436/
+- TikTok: published on hushblade1 (the service gives no link)
