@@ -271,3 +271,16 @@ Option B, picked by Hush herself (no real vote result was used).
 - Vote: A = fight him, B = pay him with a memory for the answer.
 
 Still open: WHY Hush bought the crowns. The moon is still missing.
+
+## Season 2, Episode 11: "The sword of secrets" (made 2 January 2027)
+
+Option A, picked by Hush herself (no real vote result was used).
+
+- They fight the Crown Maker. Hitting his sword does nothing ("How cute.") and they fly through a wall into Pip's kitchen.
+- Pip: "I ate the cake!" and a piece of the sword falls off: a secret only works while nobody knows it.
+- So everyone shouts their secrets. Knight: "I cry at weddings!" Baker: "I buy my bread at the shop!" Captain: "I sleep with a teddy!" The sword shrinks to a toothpick.
+- One secret is left and it is Hush's: the reason she bought the crowns. On it is written "Nova, I did it because" and the rest can't be seen.
+- Crown Maker: "Say it out loud, and you lose your sister."
+- Vote: A = say the secret, B = break the sword.
+
+Voices: Pip `am_puck`, knight `am_fenrir`, baker `bm_george`, captain `am_michael`. Ready for next time: the REASON must come out soon, it has been open since episode 8.

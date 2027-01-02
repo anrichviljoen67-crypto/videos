@@ -18,9 +18,9 @@ const en=id=>TIM.lines.find(l=>l.id===id).end
 const L_=-PI/2,R_=PI/2,PALE='#fbf8ff',B=(o={})=>({bare:1,...o}),INK='#0a0408',PK='#ff9db6'
 const cut=h=>swing(HI1,HI2,HIM,h),SW=(L=8,w=1.2,o={})=>({L,w,core:2,...o})
 // a big sword standing at one side, for shots of a face
-const SB=(r,t,x,L,W0,o={})=>r.at([x,0,1.0],()=>blade(r,[x,.55,1.0],[x<0?-.05:.05,1,0],L,{w:W0,core:2,t,...o}))
-const wfist=(r,p,k)=>circ(r,p,.3*k,'#fbf8ff','#17131f',.02*k)
-const SEC=['I ate it','it was me','I was scared','I lied','I broke it','I miss her','not my cake','I cried','I ran','I forgot','sorry','I never left','it was mine','I knew']
+export const SB=(r,t,x,L,W0,o={})=>r.at([x,0,1.0],()=>blade(r,[x,.55,1.0],[x<0?-.05:.05,1,0],L,{w:W0,core:2,t,...o}))
+export const wfist=(r,p,k)=>circ(r,p,.3*k,'#fbf8ff','#17131f',.02*k)
+export const SEC=['I ate it','it was me','I was scared','I lied','I broke it','I miss her','not my cake','I cried','I ran','I forgot','sorry','I never left','it was mine','I knew']
 // the Crown Maker's sword: black, and full of other people's secrets
 function his(r,p,d,L,W0,t,sz){const D=norm(d);r.at([p[0],0,p[2]],()=>blade(r,p,d,L,{w:W0,core:1.2,t}));r.flush();const n=SEC.length;SEC.forEach((s,i)=>{const k=(.08+i/n*.86+t*.03)%.94;word(r,add(add(p,mul(D,L*k)),[(i%2?.1:-.1)*W0,0,-.15]),s,sz,1,(i%2?.12:-.1),PALE)})}
 // ================================================================ hook
@@ -80,7 +80,7 @@ shot(w('idk',4)-.05,'XCU',(r,t,u)=>{cam(r,t,u,[[.2,.1,-2.7],[0,0,-2.3]],[[0,.02,
 // ================================================================ he knows
 shot(w('know',0)-.14,'CU',(r,t,u)=>{cam(r,t,u,[[.4,3.95,-3.7],[0,4.02,-3.2]],[[0,4.05,0],[0,4.05,0]],{roll:[-.05,.03]});roof(r);r.at([0,0,0],()=>man(r,[0,0,0],1,t,{open:1,lean:.04*sin(t*4),belt:0}));r.flush()},{z:1.0})
 shot(w('know',2)-.05,'XCU',(r,t,u)=>{cam(r,t,u,[[-.2,4.08,-2.1],[0,4.06,-1.6]],[[0,4.03,0],[0,4.05,0]],{roll:[.05,-.03]});rose(r);r.at([0,0,0],()=>man(r,[0,0,0],1,t,{open:mix(1,1.5,ss(t,.1,.5)),belt:0}));r.flush()})
-const crowd=(r,t,all=1)=>[[-1.5,'knight',.3],[-.75,'baker',-.2],[.75,'captain',.2],[1.5,'knight',-.1]].forEach(([x,sty,d],i)=>{const z=.3*(i%2);r.at([x,0,z],()=>{figure(r,{...K.STAND,hr:.1*sin(t*2+i)},{pos:[x,0,z],yaw:PI+d,sty,t,wind:wind(.3,.05),eyes:{open:.5}});crown3(r,[x,{knight:2.12,baker:2.3,captain:2.62}[sty],z],1.6,{ry:d,col:'#ffd0dc'})})})
+export const crowd=(r,t,all=1)=>[[-1.5,'knight',.3],[-.75,'baker',-.2],[.75,'captain',.2],[1.5,'knight',-.1]].forEach(([x,sty,d],i)=>{const z=.3*(i%2);r.at([x,0,z],()=>{figure(r,{...K.STAND,hr:.1*sin(t*2+i)},{pos:[x,0,z],yaw:PI+d,sty,t,wind:wind(.3,.05),eyes:{open:.5}});crown3(r,[x,{knight:2.12,baker:2.3,captain:2.62}[sty],z],1.6,{ry:d,col:'#ffd0dc'})})})
 shot(w('all',0)-.1,'XW',(r,t,u)=>{cam(r,t,u,[[-2,1.6,-10.5],[.1,1.9,-9.6]],[[0,3.0,1],[0,3.0,1]],{roll:[.06,-.03]});maker(r,t);r.at([0,0,3.2],()=>man(r,[0,0,3.2],1.4,t,{arm:[1.2,2.3+.2*sin(t*6),-.6]}));crowd(r,t);r.at([0,0,-1],()=>{pip(r,pose({R:[.3,1.3,.2],L:[-.3,1.3,.2]}),{pos:[0,0,-1],t,eyes:{open:.5,mouth:1}});crown3(r,[0,1.62,-1],1.4,{col:'#ffd0dc'})});r.flush();petals(r,t)})
 shot(w('all',3)-.05,'M',(r,t,u)=>{cam(r,t,u,[[.8,1.0,-4.4],[-.4,1.05,-4.1]],[[.3,1.35,0],[-.3,1.35,0]],{roll:[-.07,.05]});maker(r,t);[[-.95,'knight'],[0,'kid'],[.95,'baker']].forEach(([x,sty],i)=>{const k=eout(t,.05+i*.16,.25+i*.16),top={knight:2.12,kid:1.36,baker:2.3}[sty];r.at([x,0,0],()=>{const o={pos:[x,0,0],yaw:PI,t,wind:wind(.3,.05),eyes:{open:k>.9?.45:1.3}};sty==='kid'?pip(r,K.STAND,o):figure(r,K.STAND,{...o,sty});crown3(r,[x,mix(top+.9,top,k),0],1.5,{ry:.2*i,col:'#ffd0dc'})})});r.flush();petals(r,t)},{z:1.0})
 shot(w('all',6)-.06,'W',(r,t,u)=>{cam(r,t,u,[[-1.6,1.9,-9.2],[.1,2.1,-8.4]],[[0,2.9,0],[0,3.0,0]],{roll:[.07,-.04],shake:3});rose(r);r.at([0,0,0],()=>man(r,[0,0,0],1,t,{arm:[1.6,3.3,-.4],open:1.3}));r.flush();SEC.forEach((s,i)=>{const k=(t*.9+i/SEC.length)%1,a=i*2.4+k*2;word(r,mix([cos(a)*2.6,3+sin(a)*3,-.6],[0,3.6,-.6],k*k),s,.58*(1-.6*k),1.5*sin(k*PI),.2*cos(a),PALE)});petals(r,t*2)})

@@ -133,3 +133,8 @@ Automatic posting is described in `AUTOPILOT.md`.
 - Instagram: https://www.instagram.com/reel/Dhr6uxyBbFt/
 - Facebook: https://www.facebook.com/reel/1948395309480149/
 - TikTok: published on hushblade1 (the service gives no link)
+
+## Episode 11 post
+**YouTube title:** His sword is made of EVERYONE'S secrets 😱 HUSHBLADE Ep 11
+
+**Caption:** His sword is made of everyone's secrets. 🗡️ We hit it. Nothing. Then a tiny voice shouted: I ATE THE CAKE! 🍰 And a piece fell off. 👀 Now one secret is left, and it is mine. A: I say it. B: I break it. Quick, my sister is reaching for it 😭 #animation #swordfight #animatedseries #storytime #hushblade
