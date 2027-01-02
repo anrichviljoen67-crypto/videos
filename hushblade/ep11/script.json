@@ -1,0 +1,126 @@
+[
+[
+"hook",
+"His sword is made of everyone's secrets.",
+0.1
+],
+[
+"sw",
+"And he swings it at my sister.",
+1.5
+],
+[
+"rule",
+"Remember? A secret only works when nobody knows it.",
+0.25
+],
+[
+"pick",
+"I pick A. We fight him.",
+0.3
+],
+[
+"f1",
+"We hit his sword. Nothing.",
+0.35
+],
+[
+"cute",
+"How cute.",
+0.45,
+"am_onyx",
+0.85
+],
+[
+"fly",
+"And we fly through a wall.",
+0.35
+],
+[
+"tiny",
+"Then I hear a tiny voice.",
+0.45
+],
+[
+"cake",
+"I ate the cake!",
+0.35,
+"am_puck",
+1.1
+],
+[
+"p1",
+"And a piece of his sword falls off.",
+0.35
+],
+[
+"stop",
+"Stop that.",
+0.35,
+"am_onyx",
+0.9
+],
+[
+"all",
+"So everyone starts shouting.",
+0.3
+],
+[
+"s1",
+"I cry at weddings!",
+0.25,
+"am_fenrir",
+1.1
+],
+[
+"s2",
+"I buy my bread at the shop!",
+0.25,
+"bm_george",
+1.15
+],
+[
+"s3",
+"I sleep with a teddy!",
+0.25,
+"am_michael",
+1.1
+],
+[
+"less",
+"The secrets are out. And his sword gets smaller.",
+0.35
+],
+[
+"pick2",
+"Now it is a toothpick.",
+0.35
+],
+[
+"one",
+"But one secret is left. And it is mine.",
+0.45
+],
+[
+"why",
+"It is the reason I bought the crowns.",
+0.35
+],
+[
+"mk",
+"Say it out loud, and you lose your sister.",
+0.45,
+"am_onyx",
+0.85
+],
+[
+"vote",
+"So, A, I say it. B, I break it.",
+0.35
+],
+[
+"tell",
+"Quick. My sister is reaching for it.",
+0.95
+]
+]

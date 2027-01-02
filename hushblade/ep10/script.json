@@ -1,0 +1,138 @@
+[
+[
+"hook",
+"My sister screams that she hates me.",
+0.1
+],
+[
+"sw",
+"And her sword gets bigger.",
+1.5
+],
+[
+"rule",
+"Remember the rule? Every lie makes a sword bigger.",
+0.2
+],
+[
+"pick",
+"This crown can make her forget what I did. But I pick B. I break it.",
+0.25
+],
+[
+"exp",
+"That was expensive.",
+0.3,
+"am_onyx",
+0.9
+],
+[
+"truth",
+"So I tell her. Yes. I bought the crowns.",
+0.35
+],
+[
+"h1",
+"I hate you!",
+0.35,
+"af_bella",
+1.0
+],
+[
+"g1",
+"And a sword grows in her hand.",
+0.3
+],
+[
+"h2",
+"I hate you so much!",
+0.3,
+"af_bella",
+1.05
+],
+[
+"g2",
+"It grows again.",
+0.3
+],
+[
+"h3",
+"I do not even miss you!",
+0.3,
+"af_bella",
+1.05
+],
+[
+"g3",
+"And now it is huge.",
+0.35
+],
+[
+"wait",
+"Wait. Every lie makes it bigger.",
+0.4
+],
+[
+"so",
+"So she is lying.",
+0.35
+],
+[
+"love",
+"You still love me.",
+0.45,
+"af_heart",
+0.9
+],
+[
+"dust",
+"And her sword turns to dust.",
+0.3
+],
+[
+"yes",
+"Of course I do, silly.",
+0.4,
+"af_bella",
+0.95
+],
+[
+"why",
+"But why did you do it?",
+0.35,
+"af_bella",
+0.95
+],
+[
+"idk",
+"I do not know. My crown ate that too.",
+0.35
+],
+[
+"know",
+"I know why.",
+0.45,
+"am_onyx",
+0.82
+],
+[
+"all",
+"He sold a crown to everyone. So he knows every secret.",
+0.35
+],
+[
+"huge",
+"And this is his sword.",
+0.35
+],
+[
+"vote",
+"So, A, we fight him. B, we pay him for the answer.",
+0.35
+],
+[
+"tell",
+"Quick. He is counting to three.",
+0.95
+]
+]

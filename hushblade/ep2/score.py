@@ -1,0 +1,91 @@
+# played by sound.py. Music first, then effects placed on the pictures.
+burst=w("dont",4)+.46; ttl=LN["oops"]["end"]+.24; snap=w("half",3)-.02; bong=w("plan",5)+.44; slash=w("hit",9)-.12; lit=w("lights",5)+.35
+air=lambda d,lo=1500,hi=6000: bp(nz(d),lo,hi)*np.hanning(int(d*SR))
+drive(0,2.0,1.0)
+# bakery: a silly little waltz that tries very hard to be calm
+for i,m in enumerate([74,78,81,79,78,74,76,79,83,81,78,74]): 
+    q=2.12+i*.29
+    if q<w("dont",0)-.1: put(mus,q,pluck(m,.5),.26,np.sin(i)*.4,.3); put(mus,q,pluck(m-24 if i%3==0 else m-12,.4),.2,0,.1)
+for q in np.arange(w("dont",0),burst-.1,.21): put(mus,q,kick(),.3+.35*(q-w("dont",0)))
+put(fx,w("dont",1),riser(burst-w("dont",1)),.7)
+drive(w("rule",1)-.02,w("wants",1),.95,.8); put(mus,w("wants",0),pad([50,57,62,65],1.6),.4,0,.4)
+drive(w("roofs",1)-.02,w("catch",4)-.08,1.08)
+put(mus,w("catch",5),pad([38,50,56,62],3.6),.45,0,.4); put(mus,snap,choir([61,64,69,73],1.8),.15,0,.9)
+drive(w("share",1),w("window",4),.6,.45); drive(w("window",6),w("rest",0),.6,.5)
+put(mus,w("rest",0),pad([38,50,57,62],3.6),.45,0,.4); put(mus,w("rest",5),choir([62,65,69,74],2.4),.12,0,.9)
+for q in np.arange(w("rest",1),w("need",0)-.1,B*2): put(mus,q,taiko(68),.42,0,.2); put(mus,q+B,hat(),.1,.3)
+put(mus,w("need",0)-.1,pad([37,44,50],2.4,800),.55,0,.6)
+for i,m in enumerate([86,81,77,80,86,84,77,75]): put(mus,w("why",0)+i*.42,pluck(m,.9),.14,np.sin(i*2)*.6,.9)
+put(mus,w("why",0),pad([38,45,51],3.8,700),.4,0,.6); put(fx,w("plan",1),riser(bong-w("plan",1)),.6)
+drive(bong+.35,w("moves",0),1.12); put(mus,bong+.35,choir([62,69,74,77],2.6),.14,0,.8)
+put(mus,w("moves",0),pad([38,50,56,62],2.4),.42,0,.4); put(mus,w("lights",0),pad([37,44,49,52],3.4,900),.5,0,.6); put(mus,w("voice",0)-.2,pad([38,45,53,57],2.4,900),.4,0,.8)
+for i,m in enumerate([86,81,77,74]): put(mus,w("voice",0)+i*.5,pluck(m,.9),.14,np.sin(i*2)*.6,.9)
+drive(w("vote",1),TOT-.05,.95,.9); put(mus,w("vote",1),choir([50,57,62,65],2.2),.13,0,.8); put(mus,w("vote",9),choir([48,55,60,64],3.0),.13,0,.8)
+# ---- effects: the chase
+for i in range(7): put(fx,.02+i*.17,taiko(120)[:int(.14*SR)],.4,(-1)**i*.3)
+for q in(.08,.62,1.15,1.7): put(fx,q,boom(1.0,40),.75,(-1)**int(q*5)*.3,.3)
+put(fx,.0,whoosh(.5),.5); 
+for i in range(6): put(fx,w("thing",3)+i*.13,air(.2),.32,(-1)**i*.7,.7)
+put(fx,w("thing",5)+.1,shimmer(.9,93),.25,.4,.9)
+put(fx,w("hide",1)-.05,whoosh(.4),.8,-.5); put(fx,w("hide",1)+.03,crunch(.5,22),.6,-.5); put(fx,w("hide",1)+.3,boom(.8,60),.5); put(fx,w("hide",1)+.4,bellt(1560,.8),.22,-.4,.3)
+put(fx,w("hide",4),whoosh(.2,600,2500),.4); put(fx,w("hide",7)+.25,shimmer(.8,91),.4,.2,.4)
+for i in range(3): put(fx,w("cake",i)-.02,taiko(150)[:int(.2*SR)],.6); put(fx,w("cake",i),bellt(1046*(1,1.26,1.5)[i],1.0),.3,(i-1)*.4,.4)
+put(fx,w("dont",0)-.03,choir([73,74],1.0),.13,-.5,1); put(fx,w("dont",3)+.3,hum(.6,60),.6)
+put(fx,burst,boom(2.2,32),1.25,0,.4); put(fx,burst,crunch(1.4,70),.85,0,.2); put(fx,burst,clang(240,2),.5,0,.6); put(fx,burst,whoosh(1.0,150,2200),.8)
+for i in range(6): put(fx,w("oops")-.02+i*.12,crunch(.1,4),.25*rng.random()+.1,(-1)**i*.6)
+put(fx,ttl-.22,whoosh(.3,900,7000),.9,-.4); put(fx,ttl,clang(880,1.8),.75,0,.8); put(fx,ttl,boom(1.8),1,0,.3); put(fx,ttl+.15,taiko(80),.5,0,.3)
+# the rule
+hit(w("rule",1)+.23,1); hit(w("rule",1)+.42,.7,720); put(fx,w("rule",4),hum(.8,70),.45); put(fx,w("rule",4)+.05,whoosh(.6,600,5000),.45,.3)
+for i in range(5): put(fx,w("rule",8)+i*.13,air(.16),.3,(-1)**i*.7,.6)
+put(fx,w("mine",1),whoosh(1.0,120,1500),.8,0,.4); put(fx,w("mine",1)+.05,boom(1.8,34),.8,0,.4)
+for i in range(4): put(fx,w("mine",5)+.12+i*.18,taiko(110)[:int(.14*SR)],.4,(-1)**i*.3)
+put(fx,w("mine",5)+.1,air(.9,200,1400),.5); put(fx,w("wants",1),boom(1.4,38),.7,0,.4); put(fx,w("wants",3)+.1,crunch(.25,8),.45); put(fx,w("wants",3),hum(.6,48),.5)
+# rooftops
+for i in range(8): put(fx,w("roofs",1)+i*.15,taiko(130)[:int(.12*SR)],.35,(-1)**i*.3)
+put(fx,w("roofs",4)-.05,whoosh(.6,300,2600),.75,.3); put(fx,w("roofs",5),whoosh(.9,120,900),.7,-.3); st=w("roofs",8)+.22; put(fx,st,boom(1.6,34),1.15,0,.4); put(fx,st,crunch(.9,40),.7)
+for a,s in(("left",1),("right",-1)):
+    put(fx,w(a,2)-.13,whoosh(.35,300,5500),1.15,.4*s); put(fx,w(a,1),air(.25),.25,-.4*s,.6); put(fx,w(a,3)+.1,whoosh(.4,250,4500),1.0,-.4*s); put(fx,w(a,3)+.2,whoosh(.35,900,3000),.4,.4*s,.4)
+put(fx,w("left",5),shimmer(.7,95),.25,.5,.8)
+cg=w("catch",4)-.07; put(fx,cg-.35,whoosh(.4,200,4000),1.1); put(fx,cg,clang(980,2.4),.8,0,.8); put(fx,cg,boom(1.2,50),.7)
+for i in range(5): put(fx,w("catch",5)+i*.22,bp(nz(.2),2500,7000)*np.exp(-tt(.2)/.05),.3,(-1)**i*.3)
+put(fx,w("odd",2),(lambda t:np.sin(2*np.pi*np.cumsum(300+160*t/.5)/SR)*np.sin(np.pi*t/.5))(tt(.5)),.16,0,.7)
+put(fx,snap,clang(520,2.4),.7,0,.8); put(fx,snap,crunch(1.0,60),.9); put(fx,snap,boom(1.8,36),1,0,.4); put(fx,snap+.35,hum(.8,64),.4)
+# two halves
+for i in range(3): put(fx,w("share",1)+i*.16,air(.2,2500,8000),.3,(-1)**i*.6,.4)
+for i in range(4): put(fx,w("share",4)+.1+i*.16,crunch(.14,6),.5,(-1)**i*.4)
+sp=w("share",8)+.03; put(fx,sp,clang(420,2),.7,0,.6); put(fx,sp,boom(1.3),.95,0,.3); put(fx,sp,crunch(.8,36),.7); put(fx,sp+.02,whoosh(.5,400,4000),.7,-.6); put(fx,sp+.02,whoosh(.5,400,4000),.7,.6)
+put(fx,w("window",1)+.15,whoosh(.35,500,3000),.8); br=w("window",4)+.16; put(fx,br,bp(nz(.9),3500,14000)*np.exp(-tt(.9)/.18),.9,0,.4); put(fx,br,crunch(.8,40),.8)
+for i in range(9): put(fx,br+.05+i*.06,bellt(2200+rng.random()*2200,.4),.16,rng.uniform(-.7,.7),.3)
+put(fx,w("window",6)-.03,shimmer(.7,88),.35,0,.4); put(fx,w("window",8)+.1,(lambda t:np.sin(2*np.pi*np.cumsum(420-180*t/.5)/SR)*np.sin(np.pi*t/.5))(tt(.5)),.14,0,.5)
+put(fx,w("rest",1),whoosh(1.2,120,1600),.8,0,.4); put(fx,w("rest",1)+.45,hum(1.1,55),.5); put(fx,w("rest",7),boom(1.8,34),.85,0,.6); put(fx,w("rest",10)-.1,clang(300,1.4),.35,0,.7)
+for i in range(4): put(fx,w("knows",0)+.05+i*.2,taiko(80),.4,(-1)**i*.5,.4)
+for q in np.arange(w("knows",3),w("need",0),1/1.9): put(fx,q,beat2(),1.0,0,.2)
+put(fx,w("need",0)-.12,boom(1.6,36),.9,0,.6); put(fx,w("need",0)-.1,choir([73,74,80],1.6),.16,0,1); put(fx,w("need",3),riser(w("need",6)+.08-w("need",3)),.55)
+sw=w("need",6)+.10; put(fx,sw-.15,whoosh(.3,200,3000),1); put(fx,sw,boom(1.4,44),1.25,0,.4); put(fx,sw,crunch(.7,30),.8); put(fx,sw+.45,boom(.9,60),.7,-.4,.2)
+# bells
+for i in range(3): put(fx,w("why",4)+i*.33,bp(nz(.25),500,1800)*np.hanning(int(.25*SR)),.3,(-1)**i*.3,.3)
+for i in range(3): put(fx,w("why",7)+i*.32,boom(.8,46),.5,.2,.4)
+for i in range(5): put(fx,w("because",1)+i*.09,bellt(1800+i*140,.6),.12,(-1)**i*.6,.5)
+put(fx,w("because",4)+.05,shimmer(.8,93),.5,.2,.5); put(fx,w("plan",1),whoosh(.7,200,2400),.8,.2); put(fx,w("plan",4),whoosh(.7,150,2500),.9,-.4); put(fx,bong-.3,whoosh(.3,400,6000),1.1,-.4)
+put(fx,bong,bellt(131,4),1.25,0,.7); put(fx,bong,bellt(262,3),.6,0,.7); put(fx,bong,clang(330,2.4),.7,0,.6); put(fx,bong,boom(2.0,32),1.25,0,.4)
+for i in range(11): put(fx,w("hit",0)-.2+i*.21,bellt((196,233,294,175,262)[i%5],2.2),.42,(-1)**i*.6,.5)
+put(fx,w("hit",1),bp(nz(1.0),1800,3200)*np.exp(-tt(1.0)/.4),.2,0,.8); put(fx,w("hit",4),whoosh(.7,250,2600),.7,-.3)
+put(fx,slash-.18,whoosh(.32,500,6500),1.3); put(fx,slash,clang(640,1.8),.8,0,.6); put(fx,slash,boom(1.6,40),1.15,0,.4); put(fx,slash,crunch(.6,24),.6)
+for i in range(6): put(fx,slash+.08+i*.09,bellt(1500+i*210,.7),.22,(-1)**i*.6,.4)
+put(fx,w("hit",9)+.60,boom(.9,55),.6)
+# the pull
+put(fx,w("moves",1),hum(2.4,62),.6); put(fx,w("moves",1)+.2,riser(1.5),.35)
+for i in range(6): put(fx,w("moves",1)+i*.1,clang(700+i*60,.4),.14,(-1)**i*.4)
+for i in range(3): put(fx,w("moves",5)+i*.26,air(.26,250,1600),.5)
+put(fx,w("lights",0),whoosh(1.3,80,900),.8,0,.5); put(fx,lit-.8,riser(.8),.5); put(fx,lit,boom(2.4,30),1.2,0,.6); put(fx,lit,hum(1.6,49),.7); put(fx,lit,choir([61,68,73,76],2.0),.16,0,1)
+for i in range(5): put(fx,w("lights",5)+i*.13,clang(1300+i*170,.3),.13,(-1)**i*.6,.4)
+for q in np.arange(w("voice",2)-.05,w("vote",0),1/1.9): put(fx,q,beat2(),1.0,0,.2)
+put(fx,w("voice",0)-.12,air(1.5,900,3500),.18,0,1)
+put(fx,w("vote",6)-.05,taiko(90),.7,0,.4); put(fx,w("vote",9),taiko(110),.7,0,.4); th=w("vote",13)-.04; put(fx,th-.2,whoosh(.28),.8); put(fx,th,clang(520,1.2),.5,0,.5)
+put(fx,w("before",2),boom(1.0),.6,0,.4); 
+for i in range(6): put(fx,w("before",4)+.08+i*.17,taiko(120)[:int(.14*SR)],.4,(-1)**i*.3)
+put(fx,TOT-.55,riser(.53),.5)
+# rain: outside only; hangs still once she has caught the sword
+rb=bp(nz(TOT)[:N],1200,9000); e=np.ones(N); t=np.arange(N)/SR
+for a,b,g in((w("hide",1),burst,.12),(burst,w("rule",1),.3),(snap,bong,.0),(w("lights",0),w("voice",2),.0)): e[(t>a)&(t<b)]=g
+e=np.convolve(e,np.ones(2400)/2400,"same"); put(fx,0,rb*e,.035)

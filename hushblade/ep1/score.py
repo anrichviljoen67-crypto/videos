@@ -1,0 +1,61 @@
+# played by sound.py
+t0=w("forgot",0); ttl=LN["forgot"]["end"]+.02+.22
+drive(0,6.5,.9); drive(6.55,10.1,.6,.45); drive(10.2,14.0,1.0); put(mus,14.0,pad([50,57,62,65],2.6),.35,0,.4)
+drive(w("swings",1),27.2,1.05); drive(28.02,31.0,1.05); 
+put(mus,31.0,pad([38,50,57,60],3.2),.42,0,.3); put(mus,34.0,pad([38,50,56,62],3.6),.42,0,.3)
+for q in np.arange(31.1,37.6,B*2): put(mus,q,kick(),.42); put(mus,q+B,hat(),.08,.4)
+drive(37.7,40.0,.85,.8); put(mus,40.0,choir([62,65,69,74],1.6),.16,0,.8); put(mus,41.6,pad([50,57,62,65],3.0),.4,0,.4)
+for q in np.arange(41.7,44.4,B): put(mus,q,taiko(68),.36,0,.2)
+# after the bells stop: almost nothing, then a music box
+put(mus,46.9,pad([38,45,51],6.0,700),.42,0,.6); put(mus,52.6,pad([38,44,50],5.0,800),.42,0,.6); put(mus,57.4,pad([37,44,49,52],3.6,900),.45,0,.6)
+for i,m in enumerate([86,81,77,80,86,84,77,75,74,81,77,80]): put(mus,47.2+i*.83,pluck(m,.9),.13,np.sin(i*2)*.6,.9)
+drive(62.66,TOT-.05,.95,.9); put(mus,62.6,choir([50,57,62,65],2.2),.13,0,.8); put(mus,65.3,choir([48,55,60,64],3.0),.13,0,.8)
+# ---------- effects, on the pictures
+put(fx,-.05,whoosh(.35),.7,-.3); hit(.20,1); put(fx,.2,crunch(),.4)
+put(fx,w("nine",2),whoosh(.7,200,1400),.5,.2); put(fx,w("nine",7)-.05,whoosh(.7,150,1800),.95,-.4); put(fx,w("nine",10),boom(1.8),.95,0,.3); put(fx,w("nine",10),crunch(1.1,40),.5); put(fx,w("nine",10),clang(300,1.6),.4,.2,.5)
+put(fx,w("steel",2),hum(.9,65),.35); put(fx,w("steel",3),whoosh(.4,1500,6000),.35,.4); hit(w("steel",7),1,700)
+for i in range(5): put(fx,w("secret",4)+i*.13,bp(nz(.16),1500,6000)*np.hanning(int(.16*SR)),.3,(-1)**i*.7,.6)
+put(fx,w("secret",5),hum(.8,50),.4)
+put(fx,w("small",1)+.12,shimmer(.8,91),.55,.2,.3); put(fx,w("small",3)+.02,(lambda t:np.sin(2*np.pi*(330+60*np.sin(2*np.pi*17*t)*np.exp(-t/.2))*t)*np.exp(-t/.18))(tt(.6)),.32,0,.2)
+for i in range(4): put(fx,w("cake",1)+i*.22,crunch(.16,7),.42,(-1)**i*.2)
+put(fx,w("cake",5),(lambda t:np.sin(2*np.pi*np.cumsum(420-150*t/.6)/SR)*np.sin(np.pi*t/.6))(tt(.6)),.13,0,.5)
+put(fx,w("dark",1),hum(.7,46),.55); put(fx,w("dark",2)+.05,whoosh(.35),.7); put(fx,w("dark",2)+.33,boom(1.6),1,0,.3); put(fx,w("dark",2)+.33,crunch(1.1,46),.7); put(fx,w("dark",2)+.33,clang(480),.35)
+put(fx,w("mine",1),hum(.6,55),.5); put(fx,w("mine",3)-.1,riser(1.0),.35); put(fx,w("mine",3)+.05,whoosh(1.4,120,1500),.7,0,.4); put(fx,w("mine",6),bellt(110,3),.5,0,.5)
+put(fx,ttl-.22,whoosh(.3,900,7000),.9,-.4); put(fx,ttl,clang(880,1.8),.75,0,.8); put(fx,ttl,boom(1.8),1,0,.3); put(fx,ttl+.1,shimmer(.9,86),.3,0,.8)
+put(fx,17.75,whoosh(2.8,250,2600),.95,0,.1); put(fx,19.4,riser(1.05),.4); land=w("name",1)+.04; put(fx,land,boom(2.0,34),1.2,0,.35); put(fx,land,crunch(1.3,60),.8)
+put(fx,w("name",6)+.02,shimmer(1,93),.5,.1,.6); put(fx,w("name",8),crunch(.6),.55); put(fx,w("name",8)+.05,clang(260,1.6),.45,0,.5); put(fx,w("name",8),hum(.8,60),.4)
+put(fx,w("swings",1),whoosh(.4,300,1500),.5); put(fx,w("swings",2)+.08,whoosh(.3,500,5000),1.1,.3); put(fx,w("bell",1)-.05,whoosh(.65,150,1500),1,-.4); put(fx,w("bell",3)+.05,whoosh(.35,600,6000),1.2,.4)
+cut=w("bell",5)-.08; put(fx,cut,clang(420,2.2),.65,0,.6); put(fx,cut,boom(1.2),.8); put(fx,cut+.4,lp(nz(1.6),500)*np.linspace(0,1,int(1.6*SR)),.35); put(fx,cut+1.3,boom(2.2,32),1.1,.2,.4); put(fx,cut+1.3,crunch(1.6,80),.75,.2,.3); put(fx,cut+1.35,bellt(165,2.2),.5,.3,.5)
+for i in range(4): put(fx,w("fast",1)+.08+i*.17,whoosh(.17,500,4500),.6,(-1)**i*.6)
+f4=w("fast",4)-.04
+for i,(h,f) in enumerate(((.08,640),(.30,760),(.52,560))): hit(f4+h,.85,f)
+for i in range(3): put(fx,w("fast",6)+i*.3,bp(nz(.28),250,1600)*np.hanning(int(.28*SR)),.55)
+put(fx,w("oneway",1),hum(1.0,48),.35); 
+for i in range(4): put(fx,w("oneway",5)+.1+i*.25,crunch(.15,6),.45,(-1)**i*.4,.3)
+put(fx,w("aloud",0)-.05,whoosh(.35),.8,-.4); put(fx,w("aloud",0)+.13,boom(1),.7); put(fx,w("aloud",0)+.13,crunch(.7),.5); put(fx,w("aloud",3),whoosh(.9,900,3500),.22,-.5,.8)
+put(fx,w("medal",2)+.35,shimmer(.8,88),.4,.2,.5); 
+for i in range(8): put(fx,w("medal",7)+i*.07,hat(),.25*rng.random()+.1,.3)
+put(fx,w("giant",1)+.1,whoosh(.3),.7); put(fx,w("giant",4)+.22,boom(1.8,30),1.1,0,.4); put(fx,w("giant",6),boom(1.2,42),.9,0,.5); put(fx,w("giant",6),clang(240,2),.35,0,.8)
+for i in range(4): put(fx,w("giant",6)+.12+i*.16,taiko(90),.35,(-1)**i*.3)
+for i in range(3): put(fx,w("dust",1)+i*.15,crunch(.18,9),.6,(-1)**i*.4)
+d5=w("dust",5)-.02; put(fx,d5,clang(980,2),.6,0,.8); put(fx,d5,boom(1.4),.8); put(fx,d5,bp(nz(1.3),3500,12000)*np.exp(-tt(1.3)/.35),.28,0,.5); put(fx,d5+.05,shimmer(1,90),.4,0,.8)
+for i in range(6): put(fx,w("eight",1)+i*.14,taiko(130)[:int(.12*SR)],.22,(-1)**i*.6)
+for i in range(4): put(fx,w("eight",5)+i*.15,bp(nz(.3),1500,6000)*np.hanning(int(.3*SR)),.24,(-1)**i*.7,.7)
+stop=w("bells",6); 
+for i in range(4):
+    a=bellt(196 if i%2 else 233,3); q=w("bells",0)+i*.36; a=a[:max(0,int((stop-q)*SR))]; 
+    if len(a): a[-min(400,len(a)):]*=np.linspace(1,0,min(400,len(a))); put(fx,q,a,.5,(-1)**i*.5)
+put(fx,stop,hat(),.5); put(fx,stop+.1,bp(nz(14.5),250,700)*.5*(1+.5*np.sin(2*np.pi*.3*tt(14.5))),.10)
+for i in range(3): put(fx,w("comes",1)+i*.6,taiko(80),.3,-.5+i*.4,.9)
+put(fx,w("comes",6)+.22,boom(1.6,36),1,0,.6); put(fx,w("comes",6)+.22,crunch(.8),.5)
+put(fx,w("conf",1),choir([74,75,81],1.8),.10,0,1); put(fx,w("conf",1)+.1,bellt(523,2),.2,.3,.9); put(fx,w("conf",6),shimmer(1,95),.2,.4,.9)
+for q in np.arange(w("conf",9)-.05,w("nosword",1)+.1,1/1.9): put(fx,q,beat2(),1.0,0,.2)
+put(fx,w("nosword",1),whoosh(.8,300,1500),.35,0,.5)
+for i in range(5): put(fx,w("nosword",5)+.12+i*.07,clang(700+i*90,.7),.2,(-1)**i*.6,.3)
+for q in np.arange(w("ear",1),w("ear",8),1/1.9): put(fx,q,beat2(),.8,0,.2)
+put(fx,w("ear",1),hum(2.0,58),.28); put(fx,w("ear",11)-.05,riser(.4),.4); put(fx,w("ear",12)+.1,choir([73,74,80,86],1.2),.18,0,1); put(fx,w("ear",12)+.1,boom(1.4,40),.8,0,.5)
+g0=w("dunno",4)+.42; put(fx,g0,riser(w("grows",2)+.12-g0),.8); put(fx,g0,hum(1.0,50),.7); gr=w("grows",2)+.12; put(fx,gr,boom(2.4,30),1.3,0,.5); put(fx,gr,clang(180,2.6),.6,0,.8); put(fx,gr,crunch(1.4,60),.6); put(fx,gr,whoosh(1.2,150,2200),.9)
+put(fx,w("vote",5)-.05,taiko(90),.7,0,.4); put(fx,w("vote",9),taiko(110),.7,0,.4); put(fx,w("before",1)-.1,boom(1.0),.6,0,.4); put(fx,w("before",3),clang(520,1.2),.35,0,.6)
+put(fx,TOT-.5,riser(.48),.45)
+# rain bed (stops when the bells stop, returns with the sword)
+rb=bp(nz(TOT)[:N],1200,9000); e=np.ones(N); t=np.arange(N)/SR; e[(t>stop)&(t<gr)]=0; e[(t>ttl-.3)&(t<land)]=.2; e=np.convolve(e,np.ones(2400)/2400,"same"); put(fx,0,rb*e,.035)

@@ -1,0 +1,86 @@
+# played by sound.py. Music first, then effects placed on the pictures.
+ttl=LN["back"]["end"]+.24; kn=.24; SN=w("snap",4)+.09; land=w("drop",2)+.28; bonk=w("pip",4)+.43; sm=w("quiet",2)+.05; door=w("lock",7)+.46; clk=w("lock",11)+.07; op=w("tell",3)+.02
+def links(t0,n=6,g=.16,d=.07):
+    for i in range(n): put(fx,t0+i*d,clang(1500+rng.random()*900,.22),g,rng.uniform(-.7,.7),.3)
+def growl(n=1.4,f=38): t=tt(n); return np.tanh(3*np.sin(2*np.pi*np.cumsum(f+7*np.sin(2*np.pi*5*t)+4*np.sin(2*np.pi*17*t))/SR))*np.hanning(len(t))*.6+bp(nz(n),60,400)[:len(t)]*np.hanning(len(t))*.6
+def bounce(a,b,lv=1):
+    M=[74,None,77,81,None,79,77,None,74,None,72,74,77,None,74,None]; q=a; i=0
+    while q<b-.05:
+        m=M[i%16]
+        if m: put(mus,q,pluck(m,.35),.26*lv,np.sin(i)*.4,.25)
+        if i%4==0: put(mus,q,bass(38 if (i//8)%2==0 else 45,.2),.3*lv)
+        if i%4==2: put(mus,q,hat(),.12*lv,.3)
+        q+=B/2; i+=1
+drive(0,w("maj",0)-.05,1.05); put(mus,w("maj",0),pad([38,45,50,57],2.0,900),.5,0,.5); put(mus,w("maj",4),choir([62,66,69,74],1.6),.2,0,.9)
+put(mus,w("stop",0),pad([46,53,58,62],3.2),.42,0,.5)
+for i,m in enumerate([74,77,81,79,77,81]): put(mus,w("stop",0)+i*.4,pluck(m,.9),.15,np.sin(i*2)*.5,.8)
+drive(w("do",0)-.05,w("loud",0)-.05,1.0); bounce(w("loud",0),w("loud",6),1.0); drive(w("loud",6),w("drop",0),.9)
+drive(land,w("pip",0)-.05,1.15); bounce(w("pip",0),bonk,1.15); bounce(w("bonk",2),w("quiet",0)-.05,1.1); drive(w("quiet",0)-.05,sm,1.0)
+put(mus,sm+.5,pad([38,45,50],3.0,600),.28,0,.6); put(mus,w("listen",5),pad([38,45,53],3.0,700),.38,0,.6)
+for i,m in enumerate([86,81,77,74,81,77]): put(mus,w("listen",0)+.4+i*.62,pluck(m,.9),.1,np.sin(i*2)*.6,.9)
+put(mus,w("where",0),pad([38,44,50],1.7,800),.45,0,.5); put(mus,w("hold",0),pad([37,44,49,56],1.6,900),.55,0,.6)
+put(mus,w("once",0)-.05,pad([50,57,62,65],3.6),.45,0,.5); put(mus,w("once",0),choir([62,65,69,74],3.4),.16,0,.9)
+for i,m in enumerate([74,77,81,86,84,81,79,77,81]): put(mus,w("once",0)+.1+i*.37,pluck(m,.9),.17,np.sin(i*2)*.5,.8)
+put(mus,w("thing",0),pad([33,40,45],2.4,400),.6,0,.6)
+put(mus,w("gave",0),pad([46,53,58,62],3.0),.45,0,.5); put(mus,w("gave",6),choir([58,62,65,70],2.0),.15,0,.9)
+for i,m in enumerate([70,74,77,82,81,77,74]): put(mus,w("gave",0)+i*.42,pluck(m,.9),.16,np.sin(i*2)*.5,.8)
+put(mus,w("forget",0),pad([45,52,57,61],2.2),.42,0,.5)
+for i,m in enumerate([81,76,73,69]): put(mus,w("forget",4)+i*.3,pluck(m,.9),.14,np.sin(i*2)*.6,.9)
+put(mus,w("lock",0),pad([50,57,62,65],1.9),.45,0,.5); drive(w("lock",7),clk,.9,.7)
+drive(w("awake",0),w("vote",0)-.1,.85,.7); drive(w("vote",0)-.05,op-.1,1.05,.95); put(mus,w("vote",1),choir([50,57,62,65],2.4),.13,0,.8); put(mus,w("vote",10),choir([48,55,60,64],2.2),.13,0,.8)
+put(mus,op,pad([33,39,45],TOT-op-.05,900),.6,0,.6)
+# ---- the hook
+put(fx,0,whoosh(.35,200,2500),.8,.3); put(fx,kn,boom(1.5,36),1.1,0,.4); put(fx,kn,crunch(.6,30),.8); put(fx,kn+.05,taiko(80),.6,.2,.3); put(fx,0,hum(.9,54),.4)
+put(fx,w("bow",2),whoosh(.25,300,2500),.4); put(fx,w("bow",6)+.12,taiko(70),.7,.3,.4); put(fx,w("bow",6)+.12,boom(1.0,40),.6,0,.3)
+for q in(w("maj",0),w("maj",0)+.5): put(fx,q,beat2(),.95,0,.2)
+put(fx,w("maj",4),shimmer(1.3,86),.6,0,.7); put(fx,w("maj",4),bellt(523,1.8),.4,0,.8)
+for i in range(6): put(fx,w("back",0)-.05+i*.11,clang(1900+(i%2)*500,.06),.25,(-1)**i*.3)
+rw=whoosh(max(.3,ttl-w("back",1)),400,6000)[::-1].copy(); put(fx,w("back",1),rw,.8,.2)
+put(fx,ttl,clang(880,1.8),.75,0,.8); put(fx,ttl,boom(1.8),1,0,.3); put(fx,ttl+.15,taiko(80),.5,0,.3)
+# ---- stop her
+for i in range(3): put(fx,w("stop",0)+i*.18,shimmer(.5,88+i*2),.25,(i-1)*.4,.5)
+put(fx,w("stop",4),riser(w("stop",8)-w("stop",4)),.45); put(fx,w("stop",8)+.22,bellt(1318,.9),.45,.4,.4); put(fx,w("stop",8)+.22,taiko(110),.45,.3)
+put(fx,w("do",0)-.08,whoosh(.3,300,4000),.9,-.3); put(fx,w("do",0)+.2,taiko(140)[:int(.15*SR)],.8,0,.2)
+put(fx,w("snap",0),riser(SN-w("snap",0)),.7); put(fx,w("snap",0),hum(.9,58),.5)
+put(fx,SN,clang(420,2.4),.8,0,.8); put(fx,SN,bellt(784,2.4),.5,0,.9); put(fx,SN,boom(1.9,32),1.2,0,.4); put(fx,w("snap",7)-.1,whoosh(.6,150,3500),.9); put(fx,w("snap",7),hum(1.1,50),.7)
+for i in range(3): put(fx,w("loud",2)+i*.24,hum(.35,(62,56,50)[i]),.9); put(fx,w("loud",2)+i*.24,boom(.7,44),.6,0,.3)
+put(fx,w("loud",6)-.05,boom(1.8,30),1.1,0,.6); put(fx,w("loud",6),bellt(196,2.0),.6,0,.9); put(fx,w("loud",6),crunch(.8,30),.5)
+for i in range(4): put(fx,w("drop",0)-.05+i*.09,crunch(.1,5),.4,rng.uniform(-.5,.5))
+put(fx,w("drop",1),whoosh(land-w("drop",1),3000,300),.9); put(fx,land,boom(2.0,30),1.3,0,.5); put(fx,land,crunch(1.3,80),1.1); put(fx,land,clang(300,1.6),.4,0,.6)
+for i in range(6): put(fx,land+.06+i*.06,bellt(1500+i*170,.6),.15,(-1)**i*.6,.5)
+# ---- the fight
+put(fx,w("swing",0)+.1,whoosh(.4,250,3600),1.1,-.4); put(fx,w("swing",0)+.3,hum(.4,60),.5); put(fx,w("swing",0)+.22,whoosh(.25,800,5000),.4,.5)
+for i in range(3): put(fx,w("swing",2)+i*.2,bellt(1800+i*140,.5),.13,(-1)**i*.6,.5)
+put(fx,w("swing2",0)+.14,whoosh(.4,250,3600),1.1,.4); put(fx,w("swing2",0)+.34,boom(1.1,40),.9,-.2,.3); put(fx,w("swing2",0)+.34,crunch(.6,30),.8,-.2)
+put(fx,w("swing2",3)+.3,bellt(1660,.8),.2,0,.6)
+put(fx,w("pip",2)-.05,whoosh(.35,500,4000),.9); put(fx,w("pip",3),whoosh(.6,900,3000),.6,.2)
+for i in range(4): put(fx,w("pip",3)+i*.12,(lambda t:np.sin(2*np.pi*np.cumsum(500+300*t/.1)/SR)*np.sin(np.pi*t/.1))(tt(.1)),.2,-.4+i*.2,.2)
+put(fx,bonk,taiko(190)[:int(.16*SR)],1.1); put(fx,bonk,(lambda t:np.sin(2*np.pi*np.cumsum(900*np.exp(-t*5)+180)/SR)*np.exp(-t/.16))(tt(.5)),.6,0,.3); put(fx,bonk,crunch(.25,14),.6)
+for i in range(7): put(fx,bonk+.03+i*.07,bellt(1300+rng.integers(0,8)*110,.6),.18,rng.uniform(-.7,.7),.5)
+for i in range(6): put(fx,w("bonk",2)+i*.15,bellt(1400+(i%3)*160,.4),.11,(-1)**i*.6,.4)
+for i,m in enumerate([81,84,86]): put(fx,w("bonk",5)+.45+i*.13,pluck(m,.3),.3,0,.2)
+put(fx,w("bonk",8)+.3,(lambda t:np.sin(2*np.pi*np.cumsum(480-260*t/.35)/SR)*np.sin(np.pi*t/.35))(tt(.35)),.2,0,.4)
+# ---- quiet
+put(fx,sm-.25,whoosh(.25,300,3000),.7); put(fx,sm,boom(1.6,34),1.1,0,.4); put(fx,sm,crunch(.9,60),1.0)
+for i in range(12): put(fx,sm+i*.045,bellt(900+rng.random()*1500,.9),.24*(1-i*.06),rng.uniform(-.8,.8),.6)
+for i in range(3): put(fx,w("quiet",3)+.05+i*.3,bellt(700-i*90,.5),.16*(1-i*.3),(-1)**i*.4,.5)
+put(fx,w("listen",7)+.05,bp(nz(1.0),300,1200)*np.hanning(SR),.18,0,.6); put(fx,w("listen",10),bp(nz(.8),500,1800)*np.hanning(int(.8*SR)),.25,0,.6)
+for q in np.arange(w("where",3),w("hold",0)-.1,1/1.9): put(fx,q,beat2(),.9,0,.2)
+put(fx,w("hold",0)-.05,boom(1.5,34),.9,0,.6); put(fx,w("hold",2),hum(1.1,54),.75); put(fx,w("hold",3)+.1,shimmer(1.2,86),.45,-.3,.7)
+# ---- her story
+put(fx,w("once",0)-.08,bellt(392,2.4),.45,0,.9); put(fx,w("once",0),hum(1.0,48),.5); put(fx,w("once",5),boom(1.8,30),.8,0,.6); put(fx,w("once",10)+.3,bp(nz(.9),2000,6000)*np.hanning(int(.9*SR)),.25,-.3,.7)
+put(fx,w("thing",0)-.1,whoosh(1.0,1800,120),.7); put(fx,w("thing",5),growl(1.5,34),.6,0,.5)
+put(fx,w("gave",0),crunch(.4,10),.4); put(fx,w("gave",3),hum(.8,46),.6); put(fx,w("gave",11),shimmer(1.0,88),.45,0,.6); put(fx,w("gave",11),clang(660,1.6),.35,0,.7)
+put(fx,w("forget",0),whoosh(.4,200,2500),.5,.3); put(fx,w("forget",0)+.25,hum(.8,60),.45)
+for i in range(4): put(fx,w("forget",4)+.1+i*.16,shimmer(.6,94-i*3),.25,(-1)**i*.5,.6)
+put(fx,w("lock",7),growl(.7,40),.7); put(fx,w("lock",7)+.05,bp(nz(.5),80,500)*np.linspace(.2,1,int(.5*SR)),.9); put(fx,door,boom(1.9,30),1.3,0,.6); put(fx,door,clang(180,2.0),.7,0,.8); put(fx,door,crunch(.7,35),.8)
+put(fx,clk,taiko(150)[:int(.12*SR)],1.0,0,.7); put(fx,clk,clang(300,1.4),.5,0,.9)
+# ---- it wakes
+put(fx,w("awake",0)-.1,hum(1.5,50),.7)
+for q in np.arange(w("awake",0),w("awake",7),.5): put(fx,q,boom(.9,36),.6,0,.4)
+put(fx,w("awake",7),crunch(1.6,90),1.0); put(fx,w("awake",7),growl(1.7,32),.9,0,.5); put(fx,w("awake",7)+.2,boom(1.8,28),1.1,0,.5)
+# ---- the vote
+put(fx,w("vote",1)-.04,taiko(90),.7,0,.4); put(fx,w("vote",3)+.05,shimmer(1.0,86),.4,0,.6); put(fx,w("vote",7)+.05,crunch(.8,50),.75); put(fx,w("vote",7)+.05,bp(nz(1.0),2500,9000)*np.exp(-tt(1.0)/.35),.4,0,.4)
+put(fx,w("vote",10)-.04,taiko(110),.7,0,.4); put(fx,w("vote",10),growl(1.0,36),.6,0,.5); put(fx,w("vote",13)+.2,whoosh(.4,250,3600),1.1); put(fx,w("vote",13)+.42,boom(1.0,40),.8,0,.3); put(fx,w("vote",13)+.4,hum(.4,60),.5)
+put(fx,w("tell",0),riser(op-w("tell",0)),.6); put(fx,w("tell",1),growl(1.0,30),.9,0,.5)
+put(fx,op,boom(2.0,28),1.3,0,.5); put(fx,op,growl(min(1.6,TOT-op-.05),44),1.1,0,.6); put(fx,op,clang(220,1.4),.4,0,.8); put(fx,op,whoosh(.7,120,2600),.8)
