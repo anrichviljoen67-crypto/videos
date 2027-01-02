@@ -127,3 +127,9 @@ Automatic posting is described in `AUTOPILOT.md`.
 **YouTube title:** She screamed I HATE YOU and her sword got BIGGER 💔 HUSHBLADE Ep 10
 
 **Caption:** My sister screamed that she hates me. 💔 Then her sword got bigger. Wait... every LIE makes a sword bigger. 👀 So what does that mean? A: we fight the Crown Maker. B: we pay him with a memory. Quick, he is counting to three 🗡️ #animation #swordfight #animatedseries #storytime #hushblade
+
+**Posted:** 2 January 2027
+- YouTube: https://www.youtube.com/watch?v=IL8wBwvTckM
+- Instagram: https://www.instagram.com/reel/Dhr6uxyBbFt/
+- Facebook: https://www.facebook.com/reel/1948395309480149/
+- TikTok: published on hushblade1 (the service gives no link)
