@@ -258,3 +258,16 @@ Option B, picked by Hush herself (no real vote result was used).
 - The Crown Maker holds out a new crown that makes Luna forget. Vote: A = make her forget, B = let her hate me.
 
 Keep for later: WHY Hush bought the crowns is still open. The Crown Maker (`man` in `shots9.mjs`) speaks with `am_onyx` at 0.85.
+
+## Season 2, Episode 10: "She says she hates me" (made 2 January 2027)
+
+Option B, picked by Hush herself (no real vote result was used).
+
+- Hush breaks the forgetting crown ("That was expensive.") and tells Luna the truth: "Yes. I bought the crowns."
+- "I hate you!" and a sword grows in Luna's hand. "I hate you so much!" It grows. "I do not even miss you!" It is huge.
+- Twist: every LIE makes a sword bigger, so Luna is lying. "You still love me." Her sword turns to dust. Hug.
+- "But why did you do it?" Hush does not know: her own crown ate the reason.
+- The Crown Maker knows why. He sold a crown to everyone, so he holds every secret, and his sword is made of all of them (`his()` in `shots10.mjs`: a giant sword covered in other people's secrets).
+- Vote: A = fight him, B = pay him with a memory for the answer.
+
+Still open: WHY Hush bought the crowns. The moon is still missing.
